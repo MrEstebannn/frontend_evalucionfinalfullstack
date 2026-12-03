@@ -29,7 +29,7 @@ export function TiendaProvider({ children }) {
       const [productos, categorias, usuarios, ordenes] = await Promise.all([
         api('articulos'), api('familias'),
         usuario?.tipo === 'Administrador' ? api('cuentas') : [],
-        personal ? api('ordenes') : [],
+        personal ? api('ventas') : [],
       ]);
       if (turno === version.current) {
         setDatos({ productos, categorias, usuarios, ordenes });
@@ -71,8 +71,8 @@ export function TiendaProvider({ children }) {
     registrarUsuario: u => guardar('cuentas', 'POST', u, false),
     actualizarUsuario: (run, u) => guardar('cuentas/' + run, 'PUT', { ...datos.usuarios.find(x => x.run === run), ...u }),
     eliminarUsuario: run => guardar('cuentas/' + run, 'DELETE'),
-    crearOrden: o => guardar('ordenes', 'POST', o),
-    actualizarOrden: (id, o) => guardar('ordenes/' + id, 'PATCH', o),
+    crearOrden: o => guardar('ventas', 'POST', o),
+    actualizarOrden: (id, o) => guardar('ventas/' + id, 'PATCH', o),
   };
   const sesion = {
     usuario,

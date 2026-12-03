@@ -75,7 +75,7 @@ test('registro, compra, persistencia y permisos de los tres roles', async ({ bro
     await cliente.getByLabel('Número de Tarjeta').fill('4111111111111111');
     await cliente.getByLabel('Expiración (MM/AA)').fill('12/29');
     await cliente.getByLabel('CVV').fill('123');
-    const compra = cliente.waitForResponse(r => r.url().endsWith('/api/v1/ordenes') && r.request().method() === 'POST');
+    const compra = cliente.waitForResponse(r => r.url().endsWith('/api/v1/ventas') && r.request().method() === 'POST');
     await boton(cliente, 'Confirmar Pago').click();
     const respuesta = await compra;
     expect(respuesta.status()).toBe(201);
@@ -101,7 +101,7 @@ test('registro, compra, persistencia y permisos de los tres roles', async ({ bro
     await boton(vendedor, 'Cerrar sesión').click();
     await expect(boton(vendedor, 'Iniciar Sesión')).toBeVisible();
   } finally {
-    if (idOrden) await request.delete('/api/v1/ordenes/' + idOrden, { headers });
+    if (idOrden) await request.delete('/api/v1/ventas/' + idOrden, { headers });
     if (idProducto) await request.delete('/api/v1/articulos/' + idProducto, { headers });
     await request.delete('/api/v1/cuentas/' + run, { headers });
     await Promise.all([admin.close(), cliente.close(), vendedor.close()]);
