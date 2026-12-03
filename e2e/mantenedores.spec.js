@@ -40,12 +40,31 @@ test('el administrador usa los cuatro verbos desde los tres mantenedores', async
   await page.locator('#prodCategoria').selectOption(nombre);
   await page.locator('#prodPrecio').fill('8000');
   await page.locator('#prodStock').fill('4');
+  await page.locator('#prodCritico').fill('5');
   await boton('Guardar producto').click();
   const producto = page.getByRole('row').filter({ hasText: 'G-' + run });
   await boton('Editar', producto).click();
   await page.locator('#prodStock').fill('5');
   await boton('Guardar cambios').click();
-  await expect(producto.getByRole('cell', { name: '5', exact: true })).toBeVisible();
+  await expect(producto.getByRole('cell', { name: '5 Crítico', exact: true })).toBeVisible();
+  await boton('Stock crítico', page.locator('aside')).click();
+  const filaStock = page.getByRole('row').filter({ hasText: 'G-' + run });
+  await filaStock.getByRole('spinbutton').fill('2');
+  const movimiento = page.waitForResponse(r => r.url().includes('/existencias/') && r.request().method() === 'POST');
+  await boton('Reponer', filaStock).click();
+  const respuesta = await movimiento;
+  expect(respuesta.ok()).toBeTruthy();
+  const asiento = await respuesta.json();
+  expect(asiento.saldoPosterior).toBe(7);
+  const repeticion = await page.request.post(respuesta.url(), {
+    headers: { Authorization: (await respuesta.request().allHeaders()).authorization },
+    data: respuesta.request().postDataJSON(),
+  });
+  expect(repeticion.ok()).toBeTruthy();
+  expect((await repeticion.json()).id).toBe(asiento.id);
+  await expect(filaStock).toHaveCount(0);
+  await boton('Listado', page.locator('aside')).click();
+  await expect(producto.getByRole('cell', { name: '7', exact: true })).toBeVisible();
   await boton('Eliminar', producto).click();
   await expect(producto).toHaveCount(0);
 

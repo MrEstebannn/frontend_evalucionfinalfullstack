@@ -1,0 +1,63 @@
+# ERS · Hype Academic
+
+## Especificación de requisitos de software
+
+Hype Academic permite comprar artículos, clases y membresías de una academia de danza. La versión de Esteban incorpora cinco servicios de negocio y conserva la compra y las boletas de la entrega anterior. El objetivo acordado para el cierre del equipo es llegar a quince servicios, con el Gateway como punto de entrada adicional.
+
+### Actores de la tienda
+
+Actor | Acciones disponibles
+--- | ---
+Invitado | Consultar la tienda, registrarse, iniciar sesión y comprar indicando los datos de entrega.
+Cliente | Comprar en la tienda con sus datos de cuenta. Al recargar conserva la identidad durante la vigencia de su sesión.
+Vendedor | Consultar listas y detalles de productos y órdenes. El menú inicial abre Productos y la boleta es de solo lectura.
+Administrador | Gestionar catálogo, stock, categorías, cuentas y órdenes. Consultar indicadores, reportes y perfil.
+
+### Distribución del proyecto
+
+Responsable | Servicios y alcance
+--- | ---
+Esteban | Autenticación y sesiones, cuentas y roles, categorías, productos e inventario. También mantiene el Gateway.
+Matías | Ventas y boletas, devoluciones, cupones, despachos y reportes. El servicio de compras heredado sostiene la tienda mientras se completa esta parte.
+Millaray | Clases, membresías, inscripciones, carritos y publicaciones. Integra las pantallas y cierra los cinco documentos y ambos README con la evidencia del equipo.
+
+## Requisitos funcionales
+
+ID | Requisito | Criterio de aceptación
+--- | --- | ---
+RF01 | Consultar catálogo y detalle | El listado devuelve los productos persistidos con categoría, precio, oferta, tallas y stock. El detalle corresponde al ID elegido.
+RF02 | Gestionar productos y categorías | El administrador crea, consulta, actualiza y elimina. Una categoría con productos asociados conserva su registro.
+RF03 | Registrar e identificar usuarios | El registro público asigna Cliente y exige un RUN único. El ingreso correcto entrega un JWT y una cookie de renovación.
+RF04 | Administrar cuentas | El administrador gestiona perfiles y roles. El sistema conserva el RUN al editar y bloquea la eliminación de la cuenta que administra la sesión.
+RF05 | Preparar la compra | La persona elige artículos o servicios, revisa cantidades, aplica un cupón válido y selecciona retiro o despacho.
+RF06 | Confirmar compra y emitir boleta | El servidor conserva el precio de venta, reserva todas las unidades y entrega la boleta confirmada. Un reintento con el mismo identificador recupera la operación.
+RF07 | Consultar y gestionar órdenes | El vendedor abre el detalle en modo lectura. El administrador puede cambiar el estado de la orden.
+RF08 | Restaurar y cerrar la sesión | Una recarga recupera la identidad con la cookie vigente. Cerrar sesión revoca la sesión asociada.
+RF09 | Restringir interfaces y acciones | El cliente usa la tienda. El vendedor ve solo productos y órdenes. El backend comprueba el permiso en cada operación protegida.
+
+### Reglas de compra
+
+Los importes se expresan en pesos chilenos. Los cupones HYPE10, DESCUENTO10 y SEPTIEMBRE10 descuentan hasta $5.000, con tope en el subtotal. El retiro cuesta $0, el despacho a domicilio $3.990 y el express $6.990. El total corresponde al subtotal menos el descuento más el envío.
+
+Una línea de compra admite de 1 a 1.000 unidades. Para artículos físicos se comprueba el stock disponible. Una talla enviada debe existir en el producto. Para clases y membresías se verifica el nombre y el máximo de unidades por pedido.
+
+## Aceptación de la integración
+
+ID | Función | Criterio de aceptación
+--- | --- | ---
+RF10 | Alias y roles | El navegador usa el Gateway. Productos, categorías y usuarios admiten los cuatro verbos CRUD desde el panel con una cuenta autorizada.
+RF11 | Devolución comercial | Pendiente del equipo. Registrar la línea, el monto y la cantidad devuelta en la boleta y reponer las unidades una sola vez.
+RF12 | Reporte de ventas netas | Pendiente del equipo. Una compra de $20.000 con devolución de $10.000 queda en $10.000 netos en el reporte y el CSV.
+RF13 | Movimientos de stock | Una reposición suma unidades una sola vez. Las reservas se confirman por lote y el reintegro respeta el saldo original.
+RF14 | Recuperación de compras | Si inventario se desconecta, la compra queda pendiente. Al reconectar, el mismo UUID produce una boleta y un descuento de stock.
+RF15 | Servicios de la academia | Pendiente del equipo. Verificar cupos, membresías, recuperación de carritos y publicación de contenido desde la tienda.
+
+### Requisitos de calidad
+
+ID | Condición | Evidencia para aceptar
+--- | --- | ---
+RNF01 | Seguridad de credenciales | Contraseñas con BCrypt. Las respuestas públicas de cuenta omiten el hash. El JWT se conserva en memoria y la renovación usa una cookie HttpOnly y SameSite Strict.
+RNF02 | Consistencia de inventario | Inventario bloquea los productos en orden y aplica el lote completo en una transacción. Una línea rechazada conserva el stock original de todo el lote.
+RNF03 | Reintentos de compra | Reenviar el mismo UUID de solicitud para el mismo titular recupera la orden registrada sin volver a descontar stock.
+RNF04 | Contrato e interoperabilidad | El frontend usa fetch bajo /api/v1. Swagger publica las operaciones y las estructuras JSON. Los errores se comunican mediante estados HTTP.
+RNF05 | Reproducción de pruebas | Maven ejecuta las pruebas de integración sobre H2 aislado. Jasmine/Karma prueba React. Playwright verifica la compra completa con los servidores activos.

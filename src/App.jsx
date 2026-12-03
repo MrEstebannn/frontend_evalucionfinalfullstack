@@ -21,6 +21,7 @@ import PagoErrorPage from './pages/PagoErrorPage';
 import { ITEMS_MENU } from './data/catalogo';
 import { useTienda } from './context/TiendaContext';
 import { resumenDeCompra } from './utils/checkout';
+import { identificarCompra, cerrarIntento } from './utils/solicitudCompra';
 import { procesarPago } from './utils/pago';
 import {
   empujarHistorial,
@@ -143,17 +144,21 @@ export default function App() {
         nombre, cantidad, idProducto, talla: talla ?? nombre.match(/\\(Talla (.+)\\)$/)?.[1],
       })),
     };
-    const contenido = JSON.stringify(compra);
-    if (solicitudCompra.current?.contenido !== contenido) {
-      solicitudCompra.current = { contenido, id: crypto.randomUUID() };
-    }
     procesando.current = true;
     let respuesta;
     try {
+      solicitudCompra.current = await identificarCompra(compra, sesion.usuario?.run ?? 'invitado', solicitudCompra.current);
       respuesta = await crearOrden({ ...compra, solicitud: solicitudCompra.current.id });
     } finally { procesando.current = false; }
-    if (!respuesta.ok) return;
+    if (!respuesta.ok) {
+      if ([400, 404, 409].includes(respuesta.status)) {
+        cerrarIntento(solicitudCompra.current.id);
+        solicitudCompra.current = null;
+      }
+      return;
+    }
     const orden = respuesta.registro;
+    cerrarIntento(solicitudCompra.current.id);
     solicitudCompra.current = null;
 
     carrito.vaciarCarrito();

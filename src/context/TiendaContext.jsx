@@ -57,13 +57,16 @@ export function TiendaProvider({ children }) {
       return { ok: true, registro };
     } catch (e) {
       if (avisar) notificar(e.message, 'danger');
-      return { ok: false, error: e.message };
+      return { ok: false, error: e.message, status: e.status };
     }
   }
 
   const operaciones = {
     agregarProducto: p => guardar('articulos', 'POST', p),
     actualizarProducto: (id, p) => guardar('articulos/' + id, 'PUT', { ...datos.productos.find(x => x.id === id), ...p }),
+    reponerStock: (id, cantidad, solicitud) => guardar('existencias/' + id + '/movimientos', 'POST', {
+      cantidad, solicitud, tipo: 'REPOSICION',
+    }),
     eliminarProducto: id => guardar('articulos/' + id, 'DELETE'),
     agregarCategoria: c => guardar('familias', 'POST', c),
     actualizarCategoria: (id, c) => guardar('familias/' + id, 'PUT', c),

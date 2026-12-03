@@ -18,6 +18,12 @@ export function simularApi(inicial = null) {
       }
       if (clave === 'registro') return respuesta(usuariosDB.crear({ ...datos, tipo: 'Cliente' }), 201);
     }
+    if (recurso === 'existencias' && opciones.method === 'POST') {
+      const id = Number(clave);
+      const producto = productosDB.obtener(id);
+      productosDB.actualizar(id, { stock: producto.stock + datos.cantidad });
+      return respuesta({ saldoPosterior: producto.stock + datos.cantidad });
+    }
     const db = tabla[recurso];
     const id = recurso === 'cuentas' ? clave : Number(clave);
     if (opciones.method === 'GET') return respuesta(clave ? db.obtener(id) : db.listar());

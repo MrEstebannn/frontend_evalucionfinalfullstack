@@ -1,19 +1,36 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTienda } from '../../context/TiendaContext';
 import { useAdminNav } from '../AdminNavContext';
 import { productosCriticos } from '../adminStats';
 import PageHeader from '../components/PageHeader';
 
 function FilaCritico({ producto }) {
-  const { actualizarProducto, notificar } = useTienda();
+  const { reponerStock, notificar } = useTienda();
   const { ir } = useAdminNav();
   const [cantidad, setCantidad] = useState(10);
 
+  const [guardando, setGuardando] = useState(false);
+  const intento = useRef(null);
+  const enCurso = useRef(false);
+
   const reponer = async () => {
-    const n = parseInt(cantidad, 10);
-    if (!n || n < 1) return;
-    if (!(await actualizarProducto(producto.id, { stock: producto.stock + n })).ok) return;
-    notificar(`Se repusieron ${n} unidades de ${producto.nombre}.`);
+    const n = Number(cantidad);
+    if (enCurso.current || !Number.isSafeInteger(n) || n < 1 || n > 1000000) return;
+    if (intento.current?.cantidad !== n) {
+      intento.current = { cantidad: n, solicitud: crypto.randomUUID() };
+    }
+    enCurso.current = true;
+    setGuardando(true);
+    try {
+      const resultado = await reponerStock(producto.id, n, intento.current.solicitud);
+      if (resultado.ok) {
+        intento.current = null;
+        notificar(`Se repusieron ${n} unidades de ${producto.nombre}.`);
+      }
+    } finally {
+      enCurso.current = false;
+      setGuardando(false);
+    }
   };
 
   return (
@@ -27,8 +44,8 @@ function FilaCritico({ producto }) {
       <td><span className="badge text-bg-danger">{producto.stock}</span> <span className="text-muted small">de {producto.stockCritico} mínimo</span></td>
       <td style={{ maxWidth: 220 }}>
         <div className="input-group input-group-sm">
-          <input type="number" min="1" className="form-control" aria-label={`Unidades a reponer de ${producto.nombre}`} value={cantidad} onChange={(e) => setCantidad(e.target.value)} />
-          <button type="button" className="btn btn-success" onClick={reponer}>Reponer</button>
+          <input type="number" min="1" max="1000000" disabled={guardando} className="form-control" aria-label={`Unidades a reponer de ${producto.nombre}`} value={cantidad} onChange={(e) => setCantidad(e.target.value)} />
+          <button type="button" className="btn btn-success" disabled={guardando} onClick={reponer}>Reponer</button>
         </div>
       </td>
       <td className="text-end">

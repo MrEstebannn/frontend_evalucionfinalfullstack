@@ -1,44 +1,43 @@
-# Hype Academic · Frontend
+# Hype Academic · Frontend de la evaluación final
 
-Tienda y panel de gestión de una academia de danza. Evaluación 3 de DSY1104. La aplicación React consume la API Spring Boot en `/api/v1`.
+Tienda y panel de gestión de la academia de danza. React usa el Gateway local para consultar el catálogo, ingresar, realizar ventas y administrar registros.
 
-## Ejecutar
+## Abrir la tienda
 
-Inicia el [backend de Hype Academic](https://github.com/MrEstebannn/backend_evalucion3fullstack) en el puerto 8080. Desde esta carpeta, con Node.js y npm:
+Inicia primero el [backend de la evaluación final](https://github.com/MrEstebannn/backend_evalucionfinalfullstack). En la terminal del frontend ejecuta:
 
-```powershell
+~~~
 npm.cmd ci
 npm.cmd run dev
-```
+~~~
 
-Abre [la tienda](http://127.0.0.1:5173). El proxy de Vite conecta React con la API local. Conserva el mismo nombre de host durante la sesión.
+Abre http://127.0.0.1:5173. Vite sirve /api/v1 en el mismo origen y lo reenvía al Gateway en 8080. Si el Gateway está en otro puerto, configura GATEWAY_URL antes de iniciar Vite. Usa siempre el mismo nombre de host para conservar la cookie de sesión.
 
-## Probar los roles
+## Verificar las cuentas y la compra
 
-- **Administrador**. Inicia sesión como `admin@duocuc.cl` y entra a **Menú → Panel Administrador**. Puedes gestionar productos, categorías, usuarios y órdenes.
-- **Vendedor**. Inicia sesión como `vendedor@duocuc.cl`. Se abre el panel de consulta de productos, órdenes y sus detalles.
-- **Cliente**. Usa **Inscribirse** en la tienda para crear una cuenta. Puedes comprar, cerrar sesión y volver a entrar. El carrito también admite compras como invitado.
+La cuenta admin@duocuc.cl gestiona productos, categorías y usuarios. vendedor@duocuc.cl consulta productos y boletas. El registro de la tienda crea clientes. El lanzador del backend genera las claves del personal en data/cuentas-locales.json de esa instalación. La tienda también permite comprar como invitado. Si inventario no responde al confirmar una compra, reintenta con los mismos datos. Durante la sesión de esa pestaña se conservan el UUID y una huella del pedido para recuperar la confirmación sin descontar stock de nuevo. Para demostrar un rechazo del pago simulado utiliza datos de prueba que terminen en 0000.
 
-El lanzador de Windows del backend guarda las dos claves iniciales del personal en su archivo local `data/cuentas-locales.json`.
+## Pruebas
 
-El catálogo, el stock, las cuentas y las compras provienen de la API. El carrito permanece en el navegador. El JWT se conserva en memoria y la aplicación restaura la sesión con la cookie HttpOnly al recargar. Para simular el pago, usa datos ficticios: una tarjeta de 16 dígitos que termine en `0000` produce el rechazo de prueba.
-
-## Verificación
-
-```powershell
+~~~
 npm.cmd test
+npm.cmd run test:coverage
 npm.cmd run build
-```
+~~~
 
-Las pruebas Jasmine/Karma usan Chrome y respuestas HTTP simuladas. Para ejecutar el recorrido completo en Chrome con el frontend y el backend iniciados:
+Para Playwright, inicia los servicios y React. Si ambas carpetas son hermanas como en el espacio de VS Code del equipo, ejecuta en PowerShell:
 
-```powershell
-$cuentas = Get-Content ../backend/data/cuentas-locales.json -Raw | ConvertFrom-Json
+~~~
+$cuentas = Get-Content -Raw ../backend_evalucionfinalfullstack/data/cuentas-locales.json | ConvertFrom-Json
 $env:HYPE_ADMIN_PASSWORD = $cuentas.administrador
 $env:HYPE_SELLER_PASSWORD = $cuentas.vendedor
 npm.cmd run test:e2e
-```
+~~~
 
-Si los repositorios están en otras ubicaciones o configuraste tus propias claves, ajusta esas variables. La prueba crea un producto y un cliente temporales, comprueba la compra y el stock y consulta la boleta como vendedor. Al finalizar elimina sus registros de prueba.
+La suite usa Chrome. En el panel de stock crítico comprueba una reposición por el alias de inventario y repite la solicitud para verificar que la cantidad aumenta una sola vez. Un recorrido compra un producto, comprueba el stock y consulta la boleta como vendedor. El otro usa los cuatro verbos de los tres mantenedores desde el panel de administración. Las pruebas Jasmine/Karma utilizan respuestas simuladas.
 
-La aplicación original de la evaluación 2 se conserva en el primer commit.
+## Documentos y coordinación
+
+La [especificación de requisitos](docs/ERS.pdf) y su [versión editable](docs/ERS.md) recogen los criterios de aceptación. El documento de APIs e Integración está en el repositorio backend. Millaray cierra los cinco documentos y los dos README después de integrar sus servicios y los de Matías. Matías le entrega los contratos Swagger y los resultados de las pruebas de su backend.
+
+Los alias públicos son sesion, cuentas, articulos, familias, existencias y ventas bajo /api/v1. Esteban mantiene autenticación, cuentas, categorías, productos e inventario. El panel de stock crítico usa existencias/{id}/movimientos para reponer con un UUID de solicitud. El formulario de productos conserva su edición con control de versión. Para integrar la pantalla de devolución, TiendaContext expone registrarDevolucion(id, devolucion). El cuerpo previsto contiene solicitud (UUID estable por operación), linea (índice desde cero) y cantidad. La integración de la pantalla y del controlador de negocio es el siguiente paso del equipo.
