@@ -103,7 +103,7 @@ test('registro, compra, persistencia y permisos de los tres roles', async ({ bro
   } finally {
     if (idOrden) await request.delete('/api/v1/ordenes/' + idOrden, { headers });
     if (idProducto) await request.delete('/api/v1/articulos/' + idProducto, { headers });
-    await request.delete('/api/v1/usuarios/' + run, { headers });
+    await request.delete('/api/v1/cuentas/' + run, { headers });
     await Promise.all([admin.close(), cliente.close(), vendedor.close()]);
   }
 });

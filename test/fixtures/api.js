@@ -3,7 +3,7 @@ import { opcionDeEntrega, clienteDeOrden } from '../../src/utils/checkout';
 
 export function simularApi(inicial = null) {
   let usuario = inicial;
-  const tabla = { articulos: productosDB, familias: categoriasDB, usuarios: usuariosDB, ordenes: ordenesDB };
+  const tabla = { articulos: productosDB, familias: categoriasDB, cuentas: usuariosDB, ordenes: ordenesDB };
   const respuesta = (datos, status = 200) => ({ status, ok: status >= 200 && status < 300, json: async () => datos });
   const sesion = () => usuario ? respuesta({ usuario, accessToken: 'sesion-de-prueba' }) : respuesta({}, 401);
   const atender = (url, opciones) => {
@@ -19,7 +19,7 @@ export function simularApi(inicial = null) {
       if (clave === 'registro') return respuesta(usuariosDB.crear({ ...datos, tipo: 'Cliente' }), 201);
     }
     const db = tabla[recurso];
-    const id = recurso === 'usuarios' ? clave : Number(clave);
+    const id = recurso === 'cuentas' ? clave : Number(clave);
     if (opciones.method === 'GET') return respuesta(clave ? db.obtener(id) : db.listar());
     if (opciones.method === 'DELETE') { db.eliminar(id); return respuesta(null, 204); }
     if (opciones.method === 'POST' && recurso === 'ordenes') {

@@ -28,7 +28,7 @@ export function TiendaProvider({ children }) {
       const personal = ['Administrador', 'Vendedor'].includes(usuario?.tipo);
       const [productos, categorias, usuarios, ordenes] = await Promise.all([
         api('articulos'), api('familias'),
-        usuario?.tipo === 'Administrador' ? api('usuarios') : [],
+        usuario?.tipo === 'Administrador' ? api('cuentas') : [],
         personal ? api('ordenes') : [],
       ]);
       if (turno === version.current) {
@@ -68,9 +68,9 @@ export function TiendaProvider({ children }) {
     agregarCategoria: c => guardar('familias', 'POST', c),
     actualizarCategoria: (id, c) => guardar('familias/' + id, 'PUT', c),
     eliminarCategoria: id => guardar('familias/' + id, 'DELETE'),
-    registrarUsuario: u => guardar('usuarios', 'POST', u, false),
-    actualizarUsuario: (run, u) => guardar('usuarios/' + run, 'PUT', { ...datos.usuarios.find(x => x.run === run), ...u }),
-    eliminarUsuario: run => guardar('usuarios/' + run, 'DELETE'),
+    registrarUsuario: u => guardar('cuentas', 'POST', u, false),
+    actualizarUsuario: (run, u) => guardar('cuentas/' + run, 'PUT', { ...datos.usuarios.find(x => x.run === run), ...u }),
+    eliminarUsuario: run => guardar('cuentas/' + run, 'DELETE'),
     crearOrden: o => guardar('ordenes', 'POST', o),
     actualizarOrden: (id, o) => guardar('ordenes/' + id, 'PATCH', o),
   };
