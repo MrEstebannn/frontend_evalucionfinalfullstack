@@ -27,7 +27,7 @@ export function TiendaProvider({ children }) {
     try {
       const personal = ['Administrador', 'Vendedor'].includes(usuario?.tipo);
       const [productos, categorias, usuarios, ordenes] = await Promise.all([
-        api('productos'), api('categorias'),
+        api('articulos'), api('familias'),
         usuario?.tipo === 'Administrador' ? api('usuarios') : [],
         personal ? api('ordenes') : [],
       ]);
@@ -62,12 +62,12 @@ export function TiendaProvider({ children }) {
   }
 
   const operaciones = {
-    agregarProducto: p => guardar('productos', 'POST', p),
-    actualizarProducto: (id, p) => guardar('productos/' + id, 'PUT', { ...datos.productos.find(x => x.id === id), ...p }),
-    eliminarProducto: id => guardar('productos/' + id, 'DELETE'),
-    agregarCategoria: c => guardar('categorias', 'POST', c),
-    actualizarCategoria: (id, c) => guardar('categorias/' + id, 'PUT', c),
-    eliminarCategoria: id => guardar('categorias/' + id, 'DELETE'),
+    agregarProducto: p => guardar('articulos', 'POST', p),
+    actualizarProducto: (id, p) => guardar('articulos/' + id, 'PUT', { ...datos.productos.find(x => x.id === id), ...p }),
+    eliminarProducto: id => guardar('articulos/' + id, 'DELETE'),
+    agregarCategoria: c => guardar('familias', 'POST', c),
+    actualizarCategoria: (id, c) => guardar('familias/' + id, 'PUT', c),
+    eliminarCategoria: id => guardar('familias/' + id, 'DELETE'),
     registrarUsuario: u => guardar('usuarios', 'POST', u, false),
     actualizarUsuario: (run, u) => guardar('usuarios/' + run, 'PUT', { ...datos.usuarios.find(x => x.run === run), ...u }),
     eliminarUsuario: run => guardar('usuarios/' + run, 'DELETE'),

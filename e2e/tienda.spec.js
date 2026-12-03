@@ -41,7 +41,7 @@ test('registro, compra, persistencia y permisos de los tres roles', async ({ bro
     await admin.getByLabel('Categoría', { exact: true }).selectOption('Accesorios');
     await admin.getByLabel('Precio ($)', { exact: true }).fill('8000');
     await admin.getByLabel('Stock', { exact: true }).fill('4');
-    const alta = admin.waitForResponse(r => r.url().endsWith('/api/v1/productos') && r.request().method() === 'POST');
+    const alta = admin.waitForResponse(r => r.url().endsWith('/api/v1/articulos') && r.request().method() === 'POST');
     await boton(admin, 'Guardar producto').click();
     const producto = await alta;
     expect(producto.status()).toBe(201);
@@ -84,7 +84,7 @@ test('registro, compra, persistencia y permisos de los tres roles', async ({ bro
     expect(orden.total).toBe(8000);
     expect(orden.cliente.run).toBe(run);
     await expect(cliente.getByRole('heading', { name: '¡Pago correcto!' })).toBeVisible();
-    const inventario = await request.get('/api/v1/productos/' + idProducto);
+    const inventario = await request.get('/api/v1/articulos/' + idProducto);
     expect((await inventario.json()).stock).toBe(3);
 
     await login(vendedor, 'vendedor@duocuc.cl', vendedorClave);
@@ -102,7 +102,7 @@ test('registro, compra, persistencia y permisos de los tres roles', async ({ bro
     await expect(boton(vendedor, 'Iniciar Sesión')).toBeVisible();
   } finally {
     if (idOrden) await request.delete('/api/v1/ordenes/' + idOrden, { headers });
-    if (idProducto) await request.delete('/api/v1/productos/' + idProducto, { headers });
+    if (idProducto) await request.delete('/api/v1/articulos/' + idProducto, { headers });
     await request.delete('/api/v1/usuarios/' + run, { headers });
     await Promise.all([admin.close(), cliente.close(), vendedor.close()]);
   }

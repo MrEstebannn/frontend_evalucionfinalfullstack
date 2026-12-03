@@ -3,7 +3,7 @@ import { opcionDeEntrega, clienteDeOrden } from '../../src/utils/checkout';
 
 export function simularApi(inicial = null) {
   let usuario = inicial;
-  const tabla = { productos: productosDB, categorias: categoriasDB, usuarios: usuariosDB, ordenes: ordenesDB };
+  const tabla = { articulos: productosDB, familias: categoriasDB, usuarios: usuariosDB, ordenes: ordenesDB };
   const respuesta = (datos, status = 200) => ({ status, ok: status >= 200 && status < 300, json: async () => datos });
   const sesion = () => usuario ? respuesta({ usuario, accessToken: 'sesion-de-prueba' }) : respuesta({}, 401);
   const atender = (url, opciones) => {
@@ -34,7 +34,7 @@ export function simularApi(inicial = null) {
       const alta = db.crear(datos);
       return alta.ok === false ? respuesta({ message: alta.error }, 409) : respuesta(alta.usuario ?? alta, 201);
     }
-    if (recurso === 'categorias') {
+    if (recurso === 'familias') {
       const anterior = db.obtener(id).nombre;
       productosDB.listar().filter(p => p.categoria === anterior).forEach(p => productosDB.actualizar(p.id, { categoria: datos.nombre }));
     }
