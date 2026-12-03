@@ -1,0 +1,19 @@
+import { completarAccion } from '../helpers';
+import { screen, fireEvent } from '@testing-library/react';
+import App from '../../src/App';
+import { ordenesDB, usuariosDB } from '../fixtures/db';
+import { comprasDeUsuario } from '../../src/admin/adminStats';
+import { limpiarAlmacenamiento, renderConTienda } from '../helpers';
+describe('App (sesión y checkout como página)',()=>{
+ const ANA={run:'111111111',nombre:'Ana',apellidos:'Soto',correo:'ana@gmail.com',password:'abcd',tipo:'Cliente',region:'Región Metropolitana de Santiago',comuna:'Maipú',direccion:'Los Olmos 123'};
+ const escribir=async (label,value)=>await completarAccion(() => fireEvent.change(screen.getByLabelText(label),{target:{value}}));
+ const login=async ()=>{await completarAccion(() => fireEvent.click(screen.getByText('Iniciar Sesión')));await escribir('Correo Electrónico','ana@gmail.com');await escribir('Contraseña','abcd');await completarAccion(() => fireEvent.click(screen.getByRole('button',{name:'Ingresar'})));};
+ const tarjeta=async (num='4111111111111111')=>{await escribir('Titular de la Tarjeta','Ana Soto');await escribir('Número de Tarjeta',num);await escribir('Expiración (MM/AA)','12/28');await escribir('CVV','123');await completarAccion(() => fireEvent.click(screen.getByRole('button',{name:'Confirmar Pago'})));};
+ const checkout=async ()=>{await completarAccion(() => fireEvent.click(screen.getAllByRole('button',{name:'Inscribirme'})[0]));await completarAccion(() => fireEvent.click(screen.getByRole('button',{name:'PAGAR'})));};
+ beforeEach(()=>{limpiarAlmacenamiento();sessionStorage.clear();usuariosDB.crear(ANA);});
+ afterEach(()=>sessionStorage.clear());afterAll(limpiarAlmacenamiento);
+ it('un inicio de sesión incorrecto muestra un error',async ()=>{await renderConTienda(<App/>);await completarAccion(() => fireEvent.click(screen.getByText('Iniciar Sesión')));await escribir('Correo Electrónico','ana@gmail.com');await escribir('Contraseña','zzzz');await completarAccion(() => fireEvent.click(screen.getByRole('button',{name:'Ingresar'})));expect(screen.queryByText('Contraseña incorrecta.')).not.toBeNull();});
+ it('el login correcto muestra saludo y permite cerrar sesión',async ()=>{await renderConTienda(<App/>);await login();expect(screen.getByTestId('usuario-activo').textContent).toBe('Hola, Ana');await completarAccion(() => fireEvent.click(screen.getByText('Cerrar sesión')));expect(screen.queryByTestId('usuario-activo')).toBeNull();});
+ it('el checkout rellena datos de sesión y crea una orden con envío',async ()=>{await renderConTienda(<App/>);await login();await checkout();expect(screen.getByLabelText('Calle').value).toBe('Los Olmos 123');await completarAccion(() => fireEvent.click(screen.getByRole('button',{name:/Pagar ahora/})));await tarjeta();expect(screen.getByText('¡Pago correcto!')).not.toBeNull();const orden=ordenesDB.listar().at(-1);expect(orden.cliente.run).toBe(ANA.run);expect(orden.envio).toBe(3990);expect(comprasDeUsuario(ordenesDB.listar(),ANA).length).toBe(1);});
+ it('una tarjeta rechazada conserva el carrito y permite reintentar',async ()=>{await renderConTienda(<App/>);await checkout();await escribir('Nombre','Pedro');await escribir('Apellidos','Hacker');await escribir('Correo Electrónico','pedro@gmail.com');await completarAccion(() => fireEvent.click(screen.getByLabelText(/Retiro en tienda/)));await completarAccion(() => fireEvent.click(screen.getByRole('button',{name:/Pagar ahora/})));await tarjeta('4111111111110000');expect(screen.getByText('No pudimos procesar el pago')).not.toBeNull();expect(JSON.parse(localStorage.getItem('hype_cart')).length).toBe(1);expect(screen.getByText('Volver a realizar el pago')).not.toBeNull();});
+});
