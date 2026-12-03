@@ -29,8 +29,9 @@ describe('App (historial del navegador)', () => {
 
   it('Adelante (popstate) vuelve a la sección guardada en el historial', async () => {
     await renderConTienda(<App />);
-    fireEvent(window, new PopStateEvent('popstate', { state: { seccion: 'blogs' } }));
-    expect(screen.queryByText('Noticias y Casos Curiosos')).not.toBeNull();
+    await screen.findByRole('heading', { name: 'Nuestras clases' });
+    await completarAccion(() => fireEvent(window, new PopStateEvent('popstate', { state: { seccion: 'blogs' } })));
+    expect(await screen.findByRole('heading', { name: 'Noticias y Casos Curiosos' })).toBeTruthy();
   });
 
   it('guarda parámetros de detalle en el historial y los restaura', async () => {
