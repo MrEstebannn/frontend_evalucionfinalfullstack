@@ -32,7 +32,7 @@ async function solicitar(ruta, metodo = 'GET', datos, token) {
 
 export function restaurar() {
   if (!renovacion) {
-    const ejecutar = () => solicitar('auth/renovar', 'POST');
+    const ejecutar = () => solicitar('sesion/renovar', 'POST');
     const solicitud = navigator.locks ? navigator.locks.request('hype-renovar', ejecutar) : ejecutar();
     renovacion = solicitud.then(aplicarSesion).catch(error => {
       if (error.status === 401) return aplicarSesion(null);
@@ -43,11 +43,11 @@ export function restaurar() {
 }
 
 export async function ingresar(datos) {
-  return aplicarSesion(await solicitar('auth/login', 'POST', datos));
+  return aplicarSesion(await solicitar('sesion/login', 'POST', datos));
 }
 
 export async function salir() {
-  await solicitar('auth/salir', 'POST');
+  await solicitar('sesion/salir', 'POST');
   aplicarSesion(null);
 }
 

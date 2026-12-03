@@ -78,7 +78,7 @@ export function TiendaProvider({ children }) {
     usuario,
     iniciarSesion: ingresar,
     cerrarSesion: salir,
-    registrar: async u => { await api('auth/registro', 'POST', u); return ingresar({ correo: u.correo, password: u.password }); },
+    registrar: async u => { await api('sesion/registro', 'POST', u); return ingresar({ correo: u.correo, password: u.password }); },
   };
   return (
     <TiendaContext.Provider value={{ ...datos, ...operaciones, carrito, sesion, notificar }}>

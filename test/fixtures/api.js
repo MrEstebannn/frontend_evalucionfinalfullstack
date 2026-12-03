@@ -9,7 +9,7 @@ export function simularApi(inicial = null) {
   const atender = (url, opciones) => {
     const [recurso, clave] = url.slice('/api/v1/'.length).split('/');
     const datos = opciones.body ? JSON.parse(opciones.body) : {};
-    if (recurso === 'auth') {
+    if (recurso === 'sesion') {
       if (clave === 'renovar') return sesion();
       if (clave === 'salir') { usuario = null; return respuesta(null, 204); }
       if (clave === 'login') {

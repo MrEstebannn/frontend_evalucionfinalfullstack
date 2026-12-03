@@ -25,7 +25,7 @@ test('registro, compra, persistencia y permisos de los tres roles', async ({ bro
   const admin = await crearPagina();
   const cliente = await crearPagina();
   const vendedor = await crearPagina();
-  const auth = await request.post('/api/v1/auth/login', { data: { correo: 'admin@duocuc.cl', password: adminClave } });
+  const auth = await request.post('/api/v1/sesion/login', { data: { correo: 'admin@duocuc.cl', password: adminClave } });
   expect(auth.ok()).toBeTruthy();
   const headers = { Authorization: 'Bearer ' + (await auth.json()).accessToken };
   let idProducto;
