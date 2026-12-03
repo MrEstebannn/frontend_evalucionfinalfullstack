@@ -72,6 +72,7 @@ export function TiendaProvider({ children }) {
     actualizarUsuario: (run, u) => guardar('cuentas/' + run, 'PUT', { ...datos.usuarios.find(x => x.run === run), ...u }),
     eliminarUsuario: run => guardar('cuentas/' + run, 'DELETE'),
     crearOrden: o => guardar('ventas', 'POST', o),
+    registrarDevolucion: (id, devolucion) => guardar('ventas/' + id + '/devoluciones', 'POST', devolucion),
     actualizarOrden: (id, o) => guardar('ventas/' + id, 'PATCH', o),
   };
   const sesion = {
