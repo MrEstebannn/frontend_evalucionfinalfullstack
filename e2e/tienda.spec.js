@@ -96,6 +96,7 @@ test('registro, compra, persistencia y permisos de los tres roles', async ({ bro
     await vendedor.getByRole('row').filter({ hasText: orden.numero }).getByText('Ver boleta').click();
     await expect(vendedor.getByRole('heading', { name: 'Boleta #' + orden.numero })).toBeVisible();
     await expect(vendedor.getByLabel('Cambiar estado')).toHaveCount(0);
+    await vendedor.locator('main').screenshot({ path: test.info().outputPath('boleta.png') });
     await vendedor.reload();
     await expect(vendedor.getByRole('heading', { name: 'Boleta #' + orden.numero })).toBeVisible();
     await boton(vendedor, 'Cerrar sesión').click();
