@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 const MENU = [
+  { vista: 'publicaciones', icono: 'newspaper', etiqueta: 'Publicaciones' },
   { vista: 'dashboard', icono: 'speedometer2', etiqueta: 'Dashboard' },
   { vista: 'ordenes', icono: 'receipt', etiqueta: 'Órdenes / Boletas', activas: ['ordenes', 'boleta'] },
   {
@@ -29,7 +30,7 @@ export default function Sidebar({ vendedor, ruta, ir, abierto, onSalirATienda, o
 
   const items = vendedor ? [
     { vista: 'productos', icono: 'box-seam', etiqueta: 'Productos', activas: ['productos', 'producto-detalle'] },
-    MENU[1],
+    MENU.find(x => x.vista === 'ordenes'),
     MENU.find(x => x.vista === 'despachos'),
     MENU.find(x => x.vista === 'devoluciones'),
   ] : MENU;

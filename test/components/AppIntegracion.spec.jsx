@@ -28,7 +28,7 @@ describe('App: recorrido integrado de tienda y pagos',()=>{
   await menu('Ofertas');expect(document.querySelectorAll('del').length).toBe(3);
   await menu('Categorías');await completarAccion(() => fireEvent.click(screen.getAllByRole('button',{name:'Ver productos'})[0]));expect(screen.getByRole('heading',{name:'Vestuario'})).not.toBeNull();
   await completarAccion(() => fireEvent.click(screen.getAllByRole('button',{name:'Ver Detalle'})[0]));expect(screen.getByRole('heading',{name:/Malla de Danza|Pants Urban/})).not.toBeNull();
-  await menu('Noticias & Blogs');await completarAccion(() => fireEvent.click(screen.getAllByRole('button',{name:'Ver Caso'})[0]));expect(screen.getByText('Beneficios del baile en la salud mental')).not.toBeNull();
+  await menu('Noticias & Blogs');const noticias = await screen.findAllByRole('button',{name:'Ver Caso'});await completarAccion(() => fireEvent.click(noticias[0]));expect(await screen.findByText('Beneficios del baile en la salud mental')).not.toBeNull();
   await agregarProducto();await llenarCheckout();await pagar('4111111111111111');expect(screen.getByText('¡Pago correcto!')).not.toBeNull();expect(JSON.parse(localStorage.getItem('hype_cart'))).toEqual([]);
   await agregarProducto();await llenarCheckout();await pagar('4111111111110000');expect(screen.getByText('No pudimos procesar el pago')).not.toBeNull();expect(JSON.parse(localStorage.getItem('hype_cart')).length).toBe(1);
   await completarAccion(() => fireEvent.click(screen.getByRole('button',{name:'Volver a realizar el pago'})));expect(screen.getByRole('dialog')).not.toBeNull();await pagar('4111111111111111');expect(screen.getByText('¡Pago correcto!')).not.toBeNull();expect(JSON.parse(localStorage.getItem('hype_cart'))).toEqual([]);

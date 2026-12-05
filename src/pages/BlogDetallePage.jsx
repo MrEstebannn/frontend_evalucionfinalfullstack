@@ -1,12 +1,13 @@
-import { BLOGS } from '../data/catalogo';
+import usePublicaciones from '../hooks/usePublicaciones';
 
 export default function BlogDetallePage({ id, onVolver }) {
-  const blog = BLOGS.find((articulo) => String(articulo.id) === String(id));
+  const { datos: blog, error, cargando } = usePublicaciones('noticias/' + id);
+  if (cargando) return <p className="container my-5 pt-5" role="status">Cargando publicación…</p>;
 
   if (!blog) {
     return (
       <div className="container my-5 pt-5">
-        <div className="alert alert-warning">No encontramos ese artículo.</div>
+        <div className="alert alert-warning" role="alert">{error?.status === 404 ? "No encontramos ese artículo." : error?.message}</div>
         <button className="btn btn-outline-dark" onClick={onVolver}>
           ← Volver a noticias
         </button>
