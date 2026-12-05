@@ -49,5 +49,5 @@ Clona ambos repositorios en carpetas hermanas y abre la carpeta superior en VS C
 - [ERS](docs/ERS.md)
 - [Manual de usuario](docs/MANUAL.md)
 - [Cobertura de pruebas](docs/COBERTURA.md)
-- [Documentación de APIs](https://github.com/MrEstebannn/backend_evalucionfinalfullstack/blob/millaray/cierre-academia/docs/API.md)
-- [APIs e Integración](https://github.com/MrEstebannn/backend_evalucionfinalfullstack/blob/millaray/cierre-academia/docs/APIs%20e%20integraci%C3%B3n.md)
+- [Documentación de APIs](https://github.com/MrEstebannn/backend_evalucionfinalfullstack/blob/main/docs/API.md)
+- [APIs e Integración](https://github.com/MrEstebannn/backend_evalucionfinalfullstack/blob/main/docs/APIs%20e%20integraci%C3%B3n.md)
