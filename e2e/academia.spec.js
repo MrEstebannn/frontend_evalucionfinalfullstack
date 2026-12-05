@@ -100,7 +100,7 @@ test('el cliente recupera su carrito y confirma un cupo con membresía pagada', 
   const cantidad = page.waitForResponse(respuesta => respuesta.url().endsWith('/api/v1/cesta/propio') && respuesta.request().method() === 'PUT');
   await boton(modal, 'Agregar una unidad').click();
   expect((await cantidad).ok()).toBeTruthy();
-  const baja = page.waitForResponse(respuesta => respuesta.url().includes('/api/v1/cesta/propio/lineas/') && respuesta.request().method() === 'DELETE');
+  const baja = page.waitForResponse(respuesta => respuesta.url().includes('/api/v1/cesta/propio/lineas?revision=') && respuesta.request().method() === 'DELETE');
   await boton(modal, 'Eliminar del carrito').click();
   expect((await baja).ok()).toBeTruthy();
   await expect(modal.getByText('El carrito está vacío.')).toBeVisible();
