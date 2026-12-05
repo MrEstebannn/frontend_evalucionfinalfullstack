@@ -12,6 +12,9 @@ export function limpiarAlmacenamiento() {
 
 export async function renderConTienda(ui, usuario = null) {
   simularApi(usuario);
+  if (navigator.locks && !jasmine.isSpy(navigator.locks.request)) {
+    spyOn(navigator.locks, 'request').and.callFake(async (_nombre, tarea) => tarea());
+  }
   const vista = render(<NotificacionProvider><TiendaProvider>{ui}</TiendaProvider></NotificacionProvider>);
   await waitFor(() => {
     if (screen.queryByText('Cargando tienda…')) throw new Error('Carga en curso');

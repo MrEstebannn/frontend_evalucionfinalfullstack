@@ -29,7 +29,8 @@ describe('App (navegación e integración)', () => {
 
   it('inscribirse a una clase actualiza el contador y abre el carrito', async () => {
     await renderConTienda(<App />);
-    await completarAccion(() => fireEvent.click(screen.getAllByRole('button', { name: 'Inscribirme' })[0]));
+    const clases = await screen.findAllByRole('button', { name: 'Inscribirme' });
+    await completarAccion(() => fireEvent.click(clases[0]));
     expect(screen.getByTestId('cart-count').textContent).toBe('1');
     expect(within(screen.getByRole('dialog')).queryByText('Ballet Principiante')).not.toBeNull();
   });
