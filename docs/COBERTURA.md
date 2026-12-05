@@ -22,4 +22,4 @@ Chrome, con procesos MySQL activos, comprobó la boleta del administrador al rec
 
 La versión final pasó 285 pruebas Jasmine/Karma, 8 pruebas Spring, 5 pruebas del Gateway y 15 comprobaciones de Swagger sobre MySQL 8.4.13. En ese motor la prueba de academia verificó GET, POST, PUT y DELETE de la cesta. Comprobó además dos reservas con Básica, el rechazo de una tercera y la recuperación de disponibilidad al cancelar.
 
-Chrome comprobó los cuatro verbos desde React, la recuperación de la cesta, la confirmación y cancelación, y las publicaciones en móvil. A 390 y 1366 píxeles comprobó el marco y el enlace del video, el vínculo de contacto y la asociación entre campo y error de validación.
+Chrome comprobó los cuatro verbos desde React, la recuperación de la cesta, la confirmación y cancelación, y las publicaciones en móvil. A 390 y 1366 píxeles comprobó la reproducción de la guía local, el marco y el enlace del video externo, el vínculo de contacto y la asociación entre campo y error de validación. React compiló después de integrar la guía local.
