@@ -35,6 +35,20 @@ function guardarInvitado(items) {
   } catch {}
 }
 
+function sincronizar({ items, guardados, revision }) {
+  const retiro = '?revision=' + revision;
+  if (!items.length && guardados.length) return api('cesta/propio/lineas' + retiro, 'DELETE');
+  const agregadas = items.filter(linea => !guardados.includes(linea));
+  const retiradas = guardados.filter(linea => !items.includes(linea));
+  if (agregadas.length === 1 && !retiradas.length) {
+    return api('cesta/propio/lineas', 'POST', { revision, linea: agregadas[0] });
+  }
+  if (retiradas.length === 1 && !agregadas.length) {
+    return api('cesta/propio/lineas/' + encodeURIComponent(retiradas[0].id) + retiro, 'DELETE');
+  }
+  return api('cesta/propio', 'PUT', { items, revision });
+}
+
 export function useCarritoPersistente(run) {
   const [invitado, setInvitado] = useState(leerInvitado);
   const [cuenta, setCuenta] = useState(null);
@@ -71,9 +85,9 @@ export function useCarritoPersistente(run) {
 
   useEffect(() => {
     if (!actual || actual.error || actual.enviando || actual.items === actual.guardados) return;
-    const { items, revision } = actual;
+    const { items } = actual;
     setCuenta(prev => ({ ...prev, enviando: true }));
-    api('cesta/propio', 'PUT', { items, revision }).then(guardado => {
+    sincronizar(actual).then(guardado => {
       setCuenta(prev => prev?.run === run && prev.enviando
         ? { ...prev, revision: guardado.revision, guardados: items, enviando: false }
         : prev);

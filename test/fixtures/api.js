@@ -22,6 +22,11 @@ export function simularApi(inicial = null) {
     if (recurso === 'planes') return respuesta(clave === 'propias' ? [] : MEMBRESIAS);
     if (recurso === 'cesta') {
       if (opciones.method === 'PUT') cesta = { revision: cesta.revision + 1, items: datos.items };
+      if (opciones.method === 'POST') cesta = { revision: cesta.revision + 1, items: [...cesta.items, datos.linea] };
+      if (opciones.method === 'DELETE') cesta = {
+        revision: cesta.revision + 1,
+        items: ruta.split('/')[3] ? cesta.items.filter(item => item.id !== ruta.split('/')[3]) : [],
+      };
       return respuesta(cesta);
     }
     if (recurso === 'noticias') {
