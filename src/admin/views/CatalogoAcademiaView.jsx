@@ -14,7 +14,7 @@ const clases = [
 const planes = [
   nombre, texto('descripcion', 'Beneficios', 500), precio, texto('unidad', 'Unidad', 40),
   texto('color', 'Color hexadecimal', 7, true), numero('cupoMax', 'Máximo por compra', 1, 999),
-  texto('tituloItem', 'Nombre en el carrito', 120), numero('dias', 'Días de vigencia', 1, 366),
+  texto('tituloItem', 'Nombre en el carrito', 120), numero('dias', 'Días de vigencia', 1, 366), numero('reservasSemana', 'Reservas semanales (0 sin límite)', 0, 99),
 ];
 
 export function ClasesAdminView() {
