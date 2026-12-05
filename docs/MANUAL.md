@@ -19,3 +19,16 @@
 ## Vendedor
 
 Tras iniciar sesión, consulta el catálogo, las órdenes, el seguimiento y el historial de devoluciones según los permisos del panel. El registro de devoluciones, la administración de catálogos y el reporte corresponden al administrador.
+## Evidencia visual
+
+**Figura 1. Publicaciones en el panel de administración**
+
+<img alt="Mantenedor de publicaciones en Chrome de escritorio" src="capturas/publicaciones-administrador.png" width="900" style="border:1px solid #000" />
+
+Nota. La cuenta administradora guarda un borrador, cambia su contenido y lo publica.
+
+**Figura 2. Artículo publicado en un teléfono**
+
+<img alt="Detalle de una noticia en Chrome con tamaño de teléfono" src="capturas/noticia-visitante-movil.png" width="390" style="border:1px solid #000" />
+
+Nota. Un visitante abre el detalle y ve la edición guardada después de recargar.
