@@ -12,6 +12,14 @@ export default function NosotrosPage() {
         <p className="fs-6 text-secondary text-center mb-4">
           Somos una academia comprometida con la formación artística e integral de bailarines. Nuestro objetivo es brindar un espacio inclusivo, técnico y dinámico donde la comunidad pueda desarrollar su disciplina al ritmo de la música.
         </p>
+        <section className="mb-4" aria-labelledby="video-reserva">
+          <h3 id="video-reserva" className="h5">Cómo reservar un cupo</h3>
+          <video className="w-100 rounded" controls playsInline preload="metadata" aria-labelledby="video-reserva">
+            <source src="/video/reservar-cupo.webm" type="video/webm" />
+            <a href="/video/reservar-cupo.webm">Abrir el video de reserva</a>
+          </video>
+          <p>Inicia sesión, abre Mis inscripciones, selecciona la clase y pulsa Reservar cupo.</p>
+        </section>
         <section className="mb-4">
           <h3 className="h5">Una clase con The Royal Ballet</h3>
           <div className="ratio ratio-16x9">

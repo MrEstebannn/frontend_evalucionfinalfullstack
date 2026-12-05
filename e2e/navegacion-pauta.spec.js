@@ -6,6 +6,10 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 900 
     await page.goto('/');
     await page.getByRole('button', { name: 'Abrir menú' }).click();
     await page.getByRole('button', { name: 'Nosotros', exact: true }).click();
+    const guia = page.locator('video');
+    await expect(guia).toBeVisible();
+    await guia.evaluate(elemento => elemento.play());
+    await expect.poll(() => guia.evaluate(elemento => elemento.currentTime)).toBeGreaterThan(0.5);
     const video = page.locator('iframe[title*="World Ballet Day"]');
     await expect(video).toBeVisible();
     await expect(video).toHaveAttribute('src', /youtube-nocookie\.com\/embed\//);
