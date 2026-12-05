@@ -38,7 +38,7 @@ La suite usa Chrome. En el panel de stock crítico comprueba una reposición por
 
 ## Documentos y coordinación
 
-La [especificación de requisitos](docs/ERS.pdf) y su [versión editable](docs/ERS.md) recogen los criterios de aceptación. El documento de APIs e Integración está en el repositorio backend. Millaray cierra los cinco documentos y los dos README después de integrar sus servicios y los de Matías. Matías le entrega los contratos Swagger y los resultados de las pruebas de su backend.
+La [especificación de requisitos vigente](docs/ERS.md) recoge los criterios de aceptación. Los contratos Swagger, el manual por rol y la evidencia de pruebas se enlazan en la sección Entrega y academia.
 
 Los alias públicos incluyen sesion, cuentas, articulos, familias, existencias, ventas, devoluciones, cupones, despachos y reportes bajo /api/v1. El carrito valida cupones en backend; checkout carga las modalidades y tarifas actuales desde Despachos. Administrador gestiona cupones y modalidades. Administrador/Vendedor administran estados de despacho y consultan devoluciones; el cliente conserva el contrato para consultar solo las propias. Reportes consume JSON filtrado por período y descarga CSV generado por backend. `TiendaContext` mantiene `registrarDevolucion(id, {solicitudId, linea, cantidad})`. El OpenAPI con ejemplos y el caso completo están en el repositorio backend.
 

@@ -68,8 +68,8 @@ RNF05 | Reproducción de pruebas | Maven ejecuta las pruebas de integración sob
 | --- | --- | --- |
 | Administrar clases de danza | Administrador, visitante | La oferta publicada se carga desde Agenda. Gestionar horarios, precio y capacidad. Retirar conserva las reservas. |
 | Administrar y consultar membresías | Administrador, cliente | Mantener planes y mostrar una vigencia por línea de compra pagada, aunque se repita su confirmación. |
-| Reservar y cancelar | Cliente, administrador | Una compra de la clase o un plan vigente habilitan una reserva por cliente y clase. La solicitud repetida conserva el cupo y la cancelación lo libera. |
-| Conservar la cesta | Invitado, cliente | Local para invitado y persistente por cuenta. Al entrar se fusiona por variante conservando la mayor cantidad. |
+| Reservar y cancelar | Cliente, administrador | Una compra de la clase o un plan vigente habilitan una reserva por cliente y clase. La solicitud repetida conserva el cupo y la cancelación lo libera. Para planes limitados, la cancelación libera también una reserva de la semana. |
+| Conservar la cesta | Invitado, cliente | Local para invitado y persistente por cuenta. Al entrar se fusiona por variante conservando la mayor cantidad. La tienda usa GET para leer, POST para agregar, PUT para cantidades y DELETE para quitar. |
 | Administrar publicaciones | Administrador, visitante | Los borradores se gestionan en el panel. La tienda muestra las publicaciones después de recargar. |
 | Consultar saldo de la boleta | Administrador, vendedor | La boleta muestra el monto confirmado y las unidades físicas pendientes de devolución. Solo el administrador puede registrar el reintegro. |
 
