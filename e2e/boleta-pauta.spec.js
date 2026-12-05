@@ -2,11 +2,11 @@ import { test, expect } from '@playwright/test';
 
 const boton = (pagina, nombre) => pagina.getByRole('button', { name: nombre, exact: true });
 
-test('la boleta y el CSV muestran los importes del caso principal', async ({ page, request }) => {
+test('la boleta y el CSV muestran los importes del caso principal', async ({ page, request, browser }) => {
   const fecha = process.env.HYPE_FECHA_CASO;
   const correo = process.env.HYPE_CORREO_CASO;
   test.skip(!fecha || !correo, 'Ejecuta primero prueba-oficial.ps1 -SoloPrincipal.');
-  test.setTimeout(120000);
+  test.setTimeout(150000);
 
   await page.goto('/');
   await boton(page, 'Iniciar Sesión').click();
@@ -43,4 +43,21 @@ test('la boleta y el CSV muestran los importes del caso principal', async ({ pag
   const headers = { Authorization: 'Bearer ' + (await sesion.json()).accessToken };
   expect((await request.get('/api/v1/noticias/gestion', { headers })).status()).toBe(403);
   expect((await request.get('/api/v1/reportes?desde=' + fecha + '&hasta=' + fecha, { headers })).status()).toBe(403);
+
+  const vendedor = await browser.newPage({ baseURL: test.info().project.use.baseURL });
+  try {
+    await vendedor.goto('/');
+    await boton(vendedor, 'Iniciar Sesión').click();
+    await vendedor.getByLabel('Correo Electrónico').fill('vendedor@duocuc.cl');
+    await vendedor.getByLabel('Contraseña', { exact: true }).fill(process.env.HYPE_SELLER_PASSWORD);
+    await boton(vendedor, 'Ingresar').click();
+    await boton(vendedor, 'Órdenes / Boletas').click({ timeout: 30000 });
+    await vendedor.getByLabel('Buscar órdenes').fill(correo);
+    await boton(vendedor, 'Ver boleta').click();
+    await expect(vendedor.getByText(/Monto devuelto:.*10\.000/)).toBeVisible({ timeout: 20000 });
+    await expect(boton(vendedor, 'Registrar devolución')).toHaveCount(0);
+    await vendedor.screenshot({ path: test.info().outputPath('boleta-vendedor.png') });
+  } finally {
+    await vendedor.close();
+  }
 });
