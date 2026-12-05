@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Navbar from './components/layout/Navbar';
+import ContactoInfo from './components/home/ContactoInfo';
 import MenuLateral from './components/layout/MenuLateral';
 import LoginModal from './components/auth/LoginModal';
 import RegistroModal from './components/auth/RegistroModal';
@@ -259,6 +260,7 @@ export default function App() {
           />
         )}
       </main>
+      <ContactoInfo />
 
       <LoginModal
         abierto={modal === 'login'}

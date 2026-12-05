@@ -6,7 +6,7 @@ const DATOS = [
 
 export default function ContactoInfo() {
   return (
-    <div className="container my-5 pt-4" id="contacto-info">
+    <footer className="container my-5 pt-4" id="contacto-info">
       <div className="bg-dark text-white p-4 p-md-5 rounded-4 shadow">
         <div className="row row-cols-1 row-cols-md-4 g-4 text-center align-items-center">
           <div className="col">
@@ -15,11 +15,13 @@ export default function ContactoInfo() {
           </div>
           {DATOS.map((d) => (
             <div className="col" key={d.titulo}>
-              <h5 className="fw-bold mb-1">{d.icono} {d.titulo}</h5>
+              <h3 className="h6 fw-bold mb-1">{d.icono} {d.titulo}</h3>
               <p className="small text-white-50 mb-0">
                 {d.lineas.map((linea, i) => (
                   <span key={linea}>
-                    {linea}
+                    {d.titulo === 'Teléfono' && <a className="link-light" href={'tel:' + linea.replaceAll(' ', '')}>{linea}</a>}
+                    {d.titulo === 'Contacto' && <a className="link-light" href={'mailto:' + linea}>{linea}</a>}
+                    {d.titulo === 'Ubicación' && linea}
                     {i < d.lineas.length - 1 && <br />}
                   </span>
                 ))}
@@ -28,6 +30,6 @@ export default function ContactoInfo() {
           ))}
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
