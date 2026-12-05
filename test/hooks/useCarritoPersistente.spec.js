@@ -20,14 +20,14 @@ describe('carrito persistente', () => {
     });
 
     const primera = renderHook(() => useCarritoPersistente('cliente'));
-    await waitFor(() => expect(primera.result.current.items[0]?.cantidad).toBe(2));
-    await waitFor(() => expect(JSON.parse(localStorage.getItem('hype_cart'))).toEqual([]));
+    await waitFor(() => { if (primera.result.current.items[0]?.cantidad !== 2) throw new Error('Cesta aún sin recuperar'); });
+    await waitFor(() => { if (JSON.parse(localStorage.getItem('hype_cart')).length) throw new Error('Fusión en curso'); });
     act(() => primera.result.current.actualizar(items => items.map(item => ({ ...item, cantidad: 3 }))));
-    await waitFor(() => expect(cuenta.items[0].cantidad).toBe(3));
+    await waitFor(() => { if (cuenta.items[0].cantidad !== 3) throw new Error('Guardado en curso'); });
     primera.unmount();
 
     const segunda = renderHook(() => useCarritoPersistente('cliente'));
-    await waitFor(() => expect(segunda.result.current.items[0]?.cantidad).toBe(3));
+    await waitFor(() => { if (segunda.result.current.items[0]?.cantidad !== 3) throw new Error('Recuperación en curso'); });
     expect(peticion.calls.allArgs().map(([, opciones]) => opciones.method)).toEqual(['GET', 'PUT', 'PUT', 'GET']);
   });
 });

@@ -56,7 +56,7 @@ module.exports = (config) => {
     browsers: ['ChromeHeadless'],
     customLaunchers: {
      
-      ChromeHeadlessSinSandbox: { base: 'ChromeHeadless', flags: ['--no-sandbox'] },
+      ChromeHeadlessSinSandbox: { base: 'ChromeHeadless', flags: ['--no-sandbox', '--disable-ipc-flooding-protection'] },
     },
     singleRun: false,
     restartOnFileChange: true,
