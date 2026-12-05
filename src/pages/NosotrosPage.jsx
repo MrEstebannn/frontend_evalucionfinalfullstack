@@ -12,6 +12,14 @@ export default function NosotrosPage() {
         <p className="fs-6 text-secondary text-center mb-4">
           Somos una academia comprometida con la formación artística e integral de bailarines. Nuestro objetivo es brindar un espacio inclusivo, técnico y dinámico donde la comunidad pueda desarrollar su disciplina al ritmo de la música.
         </p>
+        <section className="mb-4">
+          <h3 className="h5">Una clase con The Royal Ballet</h3>
+          <div className="ratio ratio-16x9">
+            <iframe title="World Ballet Day 2026, clase de The Royal Ballet"
+              src="https://www.youtube-nocookie.com/embed/ufvKtiFFTu4" loading="lazy" allowFullScreen />
+          </div>
+          <a href="https://www.youtube.com/watch?v=ufvKtiFFTu4">Ver la clase en YouTube</a>
+        </section>
         <div className="row text-center g-3">
           {TARJETAS.map((t) => (
             <div className="col-md-4" key={t.titulo}>
