@@ -14,7 +14,7 @@ export function TiendaProvider({ children }) {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
   const version = useRef(0);
-  const carrito = useCarrito(datos.productos, notificar);
+  const carrito = useCarrito(datos.productos, notificar, usuario?.tipo === 'Cliente' ? usuario.run : null);
 
   useEffect(() => {
     const cancelar = observarSesion(setUsuario);

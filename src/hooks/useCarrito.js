@@ -1,28 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { precioFinal } from '../utils/ofertas';
-
-const CLAVE_CARRITO = 'hype_cart';
-
-function leerCarrito() {
-  try {
-    return JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
-  } catch {
-    return [];
-  }
-}
+import { useCarritoPersistente } from './useCarritoPersistente';
 
 const nuevoId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
-export function useCarrito(productos, notificar) {
-  const [items, setItems] = useState(leerCarrito);
+export function useCarrito(productos, notificar, run) {
+  const { items, actualizar: setItems, cargando, error, conflicto, reintentar } = useCarritoPersistente(run);
   const [cupon, setCupon] = useState('');
   const [descuento, setDescuento] = useState(0);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(CLAVE_CARRITO, JSON.stringify(items));
-    } catch {}
-  }, [items]);
 
   const cantidadTotal = useMemo(() => items.reduce((acc, i) => acc + i.cantidad, 0), [items]);
   const subtotal = useMemo(() => items.reduce((acc, i) => acc + i.precio * i.cantidad, 0), [items]);
@@ -42,6 +28,10 @@ export function useCarrito(productos, notificar) {
   };
 
   const agregarProducto = (idProducto, talla = '') => {
+    if (cargando || (run && error)) {
+      notificar('Abre el carrito para consultar el estado de la sincronización.', 'danger');
+      return false;
+    }
     const p = productos.find((x) => x.id === idProducto);
     if (!p) return false;
 
@@ -56,6 +46,10 @@ export function useCarrito(productos, notificar) {
   };
 
   const agregarClase = (nombre, precio, cupoMax) => {
+    if (cargando || (run && error)) {
+      notificar('Abre el carrito para consultar el estado de la sincronización.', 'danger');
+      return false;
+    }
     const existente = items.find((i) => i.nombre === nombre);
     const cantidadActual = existente ? existente.cantidad : 0;
     if (cupoMax && cantidadActual + 1 > cupoMax) {
@@ -106,7 +100,7 @@ export function useCarrito(productos, notificar) {
   };
 
   return {
-    items, cantidadTotal, subtotal, descuento, total, cupon,
+    items, cantidadTotal, subtotal, descuento, total, cupon, cargando, error, conflicto, reintentar,
     agregarProducto, agregarClase, cambiarCantidad, eliminarItem, aplicarCupon, vaciarCarrito,
   };
 }

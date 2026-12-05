@@ -8,6 +8,7 @@ export function simularFallaSiguienteDevolucion() { fallarSiguienteDevolucion = 
 
 export function simularApi(inicial = null) {
   let usuario = inicial;
+  let cesta = { revision: -1, items: [] };
   const tabla = { articulos: productosDB, familias: categoriasDB, cuentas: usuariosDB, ventas: ordenesDB };
   const respuesta = (datos, status = 200) => ({ status, ok: status >= 200 && status < 300, json: async () => datos, blob: async () => new Blob(['csv']) });
   const sesion = () => usuario ? respuesta({ usuario, accessToken: 'sesion-de-prueba' }) : respuesta({}, 401);
@@ -15,6 +16,10 @@ export function simularApi(inicial = null) {
     const ruta = url.slice('/api/v1/'.length).split('?')[0];
     const [recurso, clave, subruta] = ruta.split('/');
     const datos = opciones.body ? JSON.parse(opciones.body) : {};
+    if (recurso === 'cesta') {
+      if (opciones.method === 'PUT') cesta = { revision: cesta.revision + 1, items: datos.items };
+      return respuesta(cesta);
+    }
     if (recurso === 'noticias') {
       if (!clave) return respuesta(publicaciones);
       const articulo = publicaciones.find(item => item.id === Number(clave));
