@@ -96,7 +96,15 @@ test('el cliente recupera su carrito y confirma un cupo con membresía pagada', 
   await expect(page.getByTestId('usuario-activo')).toBeVisible({ timeout: 30000 });
   await page.getByRole('button', { name: /Carrito/ }).click();
   await expect(page.getByRole('dialog').getByText(clase.nombre, { exact: true })).toBeVisible({ timeout: 15000 });
-  await boton(page.getByRole('dialog'), 'Seguir Comprando').click();
+  const modal = page.getByRole('dialog');
+  const cantidad = page.waitForResponse(respuesta => respuesta.url().endsWith('/api/v1/cesta/propio') && respuesta.request().method() === 'PUT');
+  await boton(modal, 'Agregar una unidad').click();
+  expect((await cantidad).ok()).toBeTruthy();
+  const baja = page.waitForResponse(respuesta => respuesta.url().includes('/api/v1/cesta/propio/lineas/') && respuesta.request().method() === 'DELETE');
+  await boton(modal, 'Eliminar del carrito').click();
+  expect((await baja).ok()).toBeTruthy();
+  await expect(modal.getByText('El carrito está vacío.')).toBeVisible();
+  await boton(modal, 'Seguir Comprando').click();
 
   await page.getByLabel('Clase para reservar').selectOption(String(clase.id));
   await boton(page, 'Reservar cupo').click();
