@@ -2,6 +2,7 @@ import { productosDB, categoriasDB, usuariosDB, ordenesDB } from './db';
 import { opcionDeEntrega, clienteDeOrden } from '../../src/utils/checkout';
 
 import { publicaciones } from './publicaciones';
+import { CLASES, MEMBRESIAS } from './academia';
 
 let fallarSiguienteDevolucion = false;
 export function simularFallaSiguienteDevolucion() { fallarSiguienteDevolucion = true; }
@@ -16,6 +17,8 @@ export function simularApi(inicial = null) {
     const ruta = url.slice('/api/v1/'.length).split('?')[0];
     const [recurso, clave, subruta] = ruta.split('/');
     const datos = opciones.body ? JSON.parse(opciones.body) : {};
+    if (recurso === 'agenda') return respuesta(CLASES);
+    if (recurso === 'planes') return respuesta(MEMBRESIAS);
     if (recurso === 'cesta') {
       if (opciones.method === 'PUT') cesta = { revision: cesta.revision + 1, items: datos.items };
       return respuesta(cesta);

@@ -23,8 +23,11 @@ import DespachosView from './views/DespachosView';
 import DevolucionesView from './views/DevolucionesView';
 
 import PublicacionesView from './views/PublicacionesView';
+import { ClasesAdminView, MembresiasAdminView } from './views/CatalogoAcademiaView';
 
 const VISTAS = {
+  clases: { Componente: ClasesAdminView, migas: ['Clases de danza'] },
+  membresias: { Componente: MembresiasAdminView, migas: ['Planes de membresía'] },
   publicaciones: { Componente: PublicacionesView, migas: ['Publicaciones'] },
   'producto-detalle': { Componente: ProductoConsulta, migas: ['Productos', 'Detalle'] },
   dashboard: { Componente: DashboardView, migas: ['Dashboard'] },

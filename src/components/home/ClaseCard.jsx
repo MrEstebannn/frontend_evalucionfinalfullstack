@@ -12,6 +12,7 @@ export default function ClaseCard({ clase, onInscribir }) {
             </span>
             <h3 className="h6 mb-1">{clase.nombre}</h3>
             <p className="small text-muted mb-1">{clase.duracion} min · {clase.cupos} cupos</p>
+            {clase.horario && <p className="small text-muted mb-1">{clase.horario}</p>}
             <p className="fw-bold mb-2">{formatoCLP(clase.precio)}</p>
           </div>
           <button type="button" className="btn text-white mt-auto" style={{ backgroundColor: clase.color }} onClick={() => onInscribir(clase)}>

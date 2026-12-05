@@ -1,8 +1,8 @@
-import usePublicaciones from '../hooks/usePublicaciones';
+import useRecurso from '../hooks/useRecurso';
 import BlogCard from '../components/blogs/BlogCard';
 
 export default function BlogsPage({ onVerBlog = () => {} }) {
-  const { datos = [], error, cargando } = usePublicaciones('noticias');
+  const { datos = [], error, cargando } = useRecurso('noticias');
   return (
     <div className="container my-5 pt-4" id="blogs-seccion">
       <h1 className="text-center fw-bold mb-2">Noticias y Casos Curiosos</h1>

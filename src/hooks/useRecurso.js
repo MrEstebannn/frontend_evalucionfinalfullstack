@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/tienda';
 
-export default function usePublicaciones(ruta) {
+export default function useRecurso(ruta) {
   const [resultado, setResultado] = useState({});
   useEffect(() => {
     let activa = true;
