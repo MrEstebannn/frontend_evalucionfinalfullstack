@@ -22,7 +22,7 @@ export default function MembresiasSection({ onAbrirCarrito }) {
       {!cargando && !error && !datos.length && <p>El catálogo está vacío.</p>}
       <div className="row row-cols-1 row-cols-md-4 g-4">
         {datos.map((m) => (
-          <MembresiaCard key={m.id} membresia={m} onElegir={elegir} />
+          <MembresiaCard key={m.id} membresia={m} onElegir={elegir} esperandoCarrito={carrito.cargando} />
         ))}
       </div>
     </div>

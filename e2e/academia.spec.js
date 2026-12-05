@@ -86,7 +86,8 @@ test('el cliente recupera su carrito y confirma un cupo con membresía pagada', 
   await expect(page.getByTestId('usuario-activo')).toBeVisible({ timeout: 30000 });
   await expect(page.getByText(plan.tituloItem + ' · Activa', { exact: false })).toBeVisible({ timeout: 20000 });
   const tarjeta = page.locator('.card').filter({ has: page.getByRole('heading', { name: clase.nombre, exact: true }) });
-  const guardado = page.waitForResponse(respuesta => respuesta.url().endsWith('/api/v1/cesta/propio') && respuesta.request().method() === 'PUT');
+  await expect(boton(tarjeta, 'Inscribirme')).toBeEnabled({ timeout: 20000 });
+  const guardado = page.waitForResponse(respuesta => respuesta.url().endsWith('/api/v1/cesta/propio') && respuesta.request().method() === 'PUT', { timeout: 20000 });
   await boton(tarjeta, 'Inscribirme').click();
   expect((await guardado).ok()).toBeTruthy();
   await expect(page.getByRole('dialog').getByText(clase.nombre, { exact: true })).toBeVisible();

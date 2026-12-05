@@ -1,6 +1,6 @@
 import { formatoCLP } from '../../utils/formato';
 
-export default function ClaseCard({ clase, onInscribir }) {
+export default function ClaseCard({ clase, onInscribir, esperandoCarrito = false }) {
   return (
     <div className="col">
       <div className="card h-100 shadow-sm border-0">
@@ -15,7 +15,7 @@ export default function ClaseCard({ clase, onInscribir }) {
             {clase.horario && <p className="small text-muted mb-1">{clase.horario}</p>}
             <p className="fw-bold mb-2">{formatoCLP(clase.precio)}</p>
           </div>
-          <button type="button" className="btn text-white mt-auto" style={{ backgroundColor: clase.color }} onClick={() => onInscribir(clase)}>
+          <button type="button" className="btn text-white mt-auto" style={{ backgroundColor: clase.color }} disabled={esperandoCarrito} onClick={() => onInscribir(clase)}>
             Inscribirme
           </button>
         </div>

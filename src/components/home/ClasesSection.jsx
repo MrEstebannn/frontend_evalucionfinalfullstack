@@ -20,7 +20,7 @@ export default function ClasesSection({ onAbrirCarrito }) {
       {!cargando && !error && !datos.length && <p>El catálogo está vacío.</p>}
       <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4">
         {datos.map((clase) => (
-          <ClaseCard key={clase.id} clase={clase} onInscribir={inscribir} />
+          <ClaseCard key={clase.id} clase={clase} onInscribir={inscribir} esperandoCarrito={carrito.cargando} />
         ))}
       </div>
       {sesion.usuario?.tipo === 'Cliente' && (

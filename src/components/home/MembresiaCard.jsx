@@ -1,6 +1,6 @@
 import { formatoCLP } from '../../utils/formato';
 
-export default function MembresiaCard({ membresia, onElegir }) {
+export default function MembresiaCard({ membresia, onElegir, esperandoCarrito = false }) {
   const { nombre, descripcion, precio, unidad, color } = membresia;
   const estiloBoton = color ? { backgroundColor: color } : undefined;
   const claseBoton = color ? 'btn text-white' : 'btn btn-outline-secondary';
@@ -15,7 +15,7 @@ export default function MembresiaCard({ membresia, onElegir }) {
             {formatoCLP(precio)}
             <span className="fs-6 text-muted fw-normal">/{unidad}</span>
           </p>
-          <button type="button" className={`${claseBoton} mt-auto fw-semibold`} style={estiloBoton} onClick={() => onElegir(membresia)}>
+          <button type="button" className={`${claseBoton} mt-auto fw-semibold`} style={estiloBoton} disabled={esperandoCarrito} onClick={() => onElegir(membresia)}>
             Elegir plan
           </button>
         </div>
