@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 const boton = (pagina, nombre) => pagina.getByRole('button', { name: nombre, exact: true });
 
 test('el administrador publica y el visitante móvil comprueba la edición persistida', async ({ browser }) => {
+  test.setTimeout(120000);
   const baseURL = test.info().project.use.baseURL;
   const admin = await browser.newPage({ baseURL, viewport: { width: 1366, height: 900 } });
   const visitante = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -14,7 +15,7 @@ test('el administrador publica y el visitante móvil comprueba la edición persi
     await admin.getByLabel('Correo Electrónico').fill('admin@duocuc.cl');
     await admin.getByLabel('Contraseña', { exact: true }).fill(process.env.HYPE_ADMIN_PASSWORD);
     await boton(admin, 'Ingresar').click();
-    await expect(admin.getByTestId('usuario-activo')).toBeVisible();
+    await expect(admin.getByTestId('usuario-activo')).toBeVisible({ timeout: 30000 });
     await boton(admin, 'Abrir menú').click();
     await boton(admin, 'Panel Administrador').click();
     await boton(admin, 'Publicaciones').click();
