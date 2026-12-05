@@ -7,7 +7,7 @@ export default function ClasesSection({ onAbrirCarrito }) {
   const { datos = [], cargando, error } = useRecurso('agenda');
 
   const inscribir = (clase) => {
-    if (carrito.agregarClase(clase.nombre, clase.precio, clase.cupos)) onAbrirCarrito();
+    if (carrito.agregarClase(clase.nombre, clase.precio, clase.cupos, 'clase', clase.id)) onAbrirCarrito();
   };
 
   return (

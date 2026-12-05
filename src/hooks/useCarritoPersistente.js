@@ -4,7 +4,7 @@ import { api } from '../api/tienda';
 const clave = 'hype_cart';
 const vacio = [];
 const identidad = linea => linea.idProducto == null
-  ? 'servicio:' + linea.nombre
+  ? 'servicio:' + (linea.idAcademia ? linea.tipoAcademia + ':' + linea.idAcademia : linea.nombre)
   : 'producto:' + linea.idProducto + ':' + (linea.talla || '');
 
 function leerInvitado() {

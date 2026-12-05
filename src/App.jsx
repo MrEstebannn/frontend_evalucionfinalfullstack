@@ -141,8 +141,8 @@ export default function App() {
     const compra = {
       entrega: datosEntrega,
       cupon: carrito.cupon,
-      items: items.map(({ nombre, talla, cantidad, idProducto }) => ({
-        nombre, cantidad, idProducto, talla: talla ?? nombre.match(/\\(Talla (.+)\\)$/)?.[1],
+      items: items.map(({ nombre, talla, cantidad, idProducto, tipoAcademia, idAcademia }) => ({
+        nombre, cantidad, idProducto, tipoAcademia, idAcademia, talla: talla ?? nombre.match(/\\(Talla (.+)\\)$/)?.[1],
       })),
     };
     procesando.current = true;

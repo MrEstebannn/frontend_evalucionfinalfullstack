@@ -7,7 +7,7 @@ export default function MembresiasSection({ onAbrirCarrito }) {
   const { datos = [], cargando, error } = useRecurso('planes');
 
   const elegir = (m) => {
-    if (carrito.agregarClase(m.tituloItem, m.precio, m.cupoMax)) onAbrirCarrito();
+    if (carrito.agregarClase(m.tituloItem, m.precio, m.cupoMax, 'plan', m.id)) onAbrirCarrito();
   };
 
   return (
