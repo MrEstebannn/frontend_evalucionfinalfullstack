@@ -62,6 +62,10 @@ export function TiendaProvider({ children }) {
   }
 
   const operaciones = {
+    validarCupon: (codigo, subtotal) => api('cupones/validaciones', 'POST', { codigo, subtotal }),
+    modalidadesDespacho: () => api('despachos/modalidades'),
+    validarDespacho: (modalidad, direccion) => api('despachos/validaciones', 'POST', { modalidad, direccion }),
+    reporteVentas: (desde, hasta) => api(`reportes?desde=${encodeURIComponent(desde)}&hasta=${encodeURIComponent(hasta)}`),
     agregarProducto: p => guardar('articulos', 'POST', p),
     actualizarProducto: (id, p) => guardar('articulos/' + id, 'PUT', { ...datos.productos.find(x => x.id === id), ...p }),
     reponerStock: (id, cantidad, solicitud) => guardar('existencias/' + id + '/movimientos', 'POST', {

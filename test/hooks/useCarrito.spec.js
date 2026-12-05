@@ -102,7 +102,7 @@ describe('hooks/useCarrito', () => {
     const { result } = crearCarrito();
     act(() => { result.current.agregarProducto(1); });
     let valido;
-    act(() => { valido = result.current.aplicarCupon('hype10'); });
+    act(() => { valido = result.current.aplicarCupon('hype10', 5000); });
     expect(valido).toBeTrue();
     expect(result.current.descuento).toBe(5000);
     expect(result.current.total).toBe(5000);
@@ -111,7 +111,7 @@ describe('hooks/useCarrito', () => {
   it('aplicarCupon con un cupón inválido no aplica descuento', () => {
     const { result } = crearCarrito();
     let valido;
-    act(() => { valido = result.current.aplicarCupon('FALSO'); });
+    act(() => { valido = result.current.aplicarCupon('FALSO', 0); });
     expect(valido).toBeFalse();
     expect(result.current.descuento).toBe(0);
   });
@@ -119,7 +119,7 @@ describe('hooks/useCarrito', () => {
   it('vaciarCarrito limpia ítems y descuento', () => {
     const { result } = crearCarrito();
     act(() => { result.current.agregarProducto(1); });
-    act(() => { result.current.aplicarCupon('HYPE10'); });
+    act(() => { result.current.aplicarCupon('HYPE10', 5000); });
     act(() => result.current.vaciarCarrito());
     expect(result.current.items).toEqual([]);
     expect(result.current.descuento).toBe(0);

@@ -62,3 +62,20 @@ export async function api(ruta, metodo = 'GET', datos) {
     return solicitar(ruta, metodo, datos, acceso.accessToken);
   }
 }
+
+export async function descargarReporte(desde, hasta) {
+  const url = `/api/v1/reportes/csv?desde=${encodeURIComponent(desde)}&hasta=${encodeURIComponent(hasta)}`;
+  const descargar = async token => {
+    const respuesta = await fetch(url, { headers: token ? { Authorization: 'Bearer ' + token } : {}, credentials: 'same-origin' });
+    if (!respuesta.ok) throw new Error('No se pudo descargar el reporte (' + respuesta.status + ').');
+    return respuesta.blob();
+  };
+  const inicial = acceso;
+  try { return await descargar(inicial?.accessToken); }
+  catch (e) {
+    if (!inicial || e.message.indexOf('(401)') < 0) throw e;
+    await restaurar();
+    if (!acceso || acceso.usuario.run !== inicial.usuario.run) throw new Error('Tu sesión venció. Ingresa nuevamente.');
+    return descargar(acceso.accessToken);
+  }
+}

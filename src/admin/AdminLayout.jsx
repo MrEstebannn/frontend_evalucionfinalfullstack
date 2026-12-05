@@ -18,6 +18,9 @@ import UsuarioFormView from './views/UsuarioFormView';
 import UsuarioDetalleView from './views/UsuarioDetalleView';
 import ReportesView from './views/ReportesView';
 import PerfilView from './views/PerfilView';
+import CuponesView from './views/CuponesView';
+import DespachosView from './views/DespachosView';
+import DevolucionesView from './views/DevolucionesView';
 
 const VISTAS = {
   'producto-detalle': { Componente: ProductoConsulta, migas: ['Productos', 'Detalle'] },
@@ -34,13 +37,16 @@ const VISTAS = {
   'usuario-detalle': { Componente: UsuarioDetalleView, migas: ['Usuarios', 'Detalle'] },
   reportes: { Componente: ReportesView, migas: ['Reportes'] },
   perfil: { Componente: PerfilView, migas: ['Perfil'] },
+  cupones: { Componente: CuponesView, migas: ['Cupones'] },
+  despachos: { Componente: DespachosView, migas: ['Despachos'] },
+  devoluciones: { Componente: DevolucionesView, migas: ['Devoluciones'] },
 };
 
 export default function AdminLayout({ usuario, onSalirATienda = () => {}, onCerrarSesion = () => {} }) {
   const { usuarios } = useTienda();
   const vendedor = usuario.tipo === 'Vendedor';
   const inicio = vendedor ? 'productos' : 'dashboard';
-  const permitida = vista => !vendedor || ['productos', 'producto-detalle', 'ordenes', 'boleta'].includes(vista);
+  const permitida = vista => !vendedor || ['productos', 'producto-detalle', 'ordenes', 'boleta', 'despachos', 'devoluciones'].includes(vista);
   const [solicitada, setRuta] = useState(() => estadoActual()?.ruta ?? { vista: inicio });
   const ruta = permitida(solicitada.vista) ? solicitada : { vista: inicio };
   const [menuAbierto, setMenuAbierto] = useState(false);

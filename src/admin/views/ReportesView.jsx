@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react';
 import { useTienda } from '../../context/TiendaContext';
+import { descargarReporte } from '../../api/tienda';
 import { formatoCLP } from '../../utils/formato';
-import { contarPorEstado, descargarCSV, formatoFecha, masVendidos, ticketPromedio, totalVentas, ventasPorMes } from '../adminStats';
+import { contarPorEstado, formatoFecha, masVendidos, ticketPromedio, totalVentas, ventasPorMes } from '../adminStats';
 import PageHeader from '../components/PageHeader';
 import KpiCard from '../components/KpiCard';
 import BarrasMensuales from '../components/BarrasMensuales';
@@ -10,24 +12,40 @@ const COLOR_ESTADO = { Pagada: 'success', Pendiente: 'warning', Cancelada: 'dang
 const COLOR_TIPO = { Administrador: 'danger', Vendedor: 'warning', Cliente: 'info' };
 
 export default function ReportesView() {
-  const { ordenes, usuarios } = useTienda();
+  const { ordenes, usuarios, reporteVentas } = useTienda();
+  const actual = new Date();
+  const hoy = new Date(actual.getTime() - actual.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const [desde, setDesde] = useState(hoy.slice(0, 8) + '01');
+  const [hasta, setHasta] = useState(hoy);
+  const [resumen, setResumen] = useState(null);
+  const [errorReporte, setErrorReporte] = useState('');
+  const cargarReporte = async (e) => {
+    e?.preventDefault(); setErrorReporte('');
+    try { setResumen(await reporteVentas(desde, hasta)); } catch (error) { setErrorReporte(error.message); }
+  };
+  useEffect(() => { cargarReporte(); }, []);
 
   const estados = contarPorEstado(ordenes);
   const ranking = masVendidos(ordenes, 5);
   const maxUnidades = Math.max(...ranking.map((r) => r.unidades), 1);
   const tipos = ['Cliente', 'Vendedor', 'Administrador'].map((t) => ({ tipo: t, cantidad: usuarios.filter((u) => u.tipo === t).length }));
 
-  const exportar = () =>
-    descargarCSV('reporte-ventas-hype.csv', [
-      ['N°', 'Fecha', 'Cliente', 'Subtotal', 'Descuento', 'Total', 'Estado'],
-      ...ordenes.map((o) => [o.numero, formatoFecha(o.fecha), o.cliente.nombre, o.subtotal, o.descuento, o.total, o.estado]),
-    ]);
+  const exportar = async () => {
+    try {
+      const blob = await descargarReporte(desde, hasta); const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'reporte-ventas.csv'; a.click(); URL.revokeObjectURL(url);
+    } catch (error) { setErrorReporte(error.message); }
+  };
 
   return (
     <>
-      <PageHeader titulo="Reportes" subtitulo="Ventas, órdenes y usuarios de la academia.">
-        <button type="button" className="btn btn-outline-secondary" onClick={exportar}><i className="bi bi-download me-2" />Exportar ventas</button>
+      <PageHeader titulo="Reportes" subtitulo="Ventas confirmadas, devoluciones e indicadores del período.">
+        <button type="button" className="btn btn-outline-secondary" onClick={exportar} disabled={!resumen}><i className="bi bi-download me-2" />Descargar CSV</button>
       </PageHeader>
+
+      <form className="card admin-card p-3 mb-4" onSubmit={cargarReporte}><div className="row g-3 align-items-end"><label className="col-sm-4">Desde<input className="form-control" type="date" required value={desde} onChange={e=>setDesde(e.target.value)}/></label><label className="col-sm-4">Hasta<input className="form-control" type="date" required value={hasta} onChange={e=>setHasta(e.target.value)}/></label><div className="col-sm-4"><button className="btn btn-primary w-100">Consultar período</button></div></div></form>
+      {errorReporte&&<div className="alert alert-danger" role="alert">{errorReporte}</div>}
+      {resumen&&<div className="row g-3 mb-4"><div className="col-sm-6 col-xl"><KpiCard icono="cash-stack" titulo="Ventas brutas" valor={formatoCLP(resumen.ventasBrutas)}/></div><div className="col-sm-6 col-xl"><KpiCard icono="arrow-return-left" titulo="Montos devueltos" valor={formatoCLP(resumen.montosDevueltos)}/></div><div className="col-sm-6 col-xl"><KpiCard icono="cash-coin" titulo="Ventas netas" valor={formatoCLP(resumen.ventasNetas)}/></div><div className="col-sm-6 col-xl"><KpiCard icono="ticket-perforated" titulo="Órdenes con descuento" valor={resumen.cantidadDescuentos}/></div><div className="col-sm-6 col-xl"><KpiCard icono="x-circle" titulo="Órdenes canceladas" valor={resumen.ordenesCanceladas}/></div></div>}
 
       <div className="row g-3 mb-4">
         <div className="col-sm-6 col-xl-3"><KpiCard icono="cash-coin" color="success" titulo="Ventas totales" valor={formatoCLP(totalVentas(ordenes))} /></div>

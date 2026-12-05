@@ -5,17 +5,20 @@ import { useTienda } from '../../context/TiendaContext';
 import { formatoCLP } from '../../utils/formato';
 
 function ContenidoCarrito() {
-  const { carrito } = useTienda();
+  const { carrito, validarCupon } = useTienda();
   const [cupon, setCupon] = useState('');
   const [feedback, setFeedback] = useState(null);
 
-  const aplicar = () => {
-    const valido = carrito.aplicarCupon(cupon);
-    setFeedback(
-      valido
-        ? { ok: true, mensaje: '¡Cupón de $5.000 aplicado correctamente!' }
-        : { ok: false, mensaje: 'Cupón inválido. Intente con SEPTIEMBRE10 u HYPE10' }
-    );
+  const aplicar = async () => {
+    try {
+      const resultado = await validarCupon(cupon.trim(), carrito.subtotal);
+      const valido = resultado.valido && carrito.aplicarCupon(cupon, resultado.descuento);
+      if (!valido) carrito.aplicarCupon('', 0);
+      setFeedback({ ok: valido, mensaje: valido ? `Cupón aplicado: descuento de $${resultado.descuento.toLocaleString('es-CL')}.` : (resultado.motivo || 'No se pudo aplicar el cupón.') });
+    } catch (error) {
+      carrito.aplicarCupon('', 0);
+      setFeedback({ ok: false, mensaje: error.message || 'No se pudo validar el cupón.' });
+    }
   };
 
   return (
@@ -38,7 +41,7 @@ function ContenidoCarrito() {
             <button className="btn btn-outline-secondary" type="button" onClick={aplicar}>APLICAR</button>
           </div>
           {feedback && (
-            <div className={`small mt-1 fw-bold ${feedback.ok ? 'text-success' : 'text-danger'}`}>{feedback.mensaje}</div>
+            <div role="status" aria-live="polite" className={`small mt-1 fw-bold ${feedback.ok ? 'text-success' : 'text-danger'}`}>{feedback.mensaje}</div>
           )}
         </div>
         <div className="col-md-6 text-end">

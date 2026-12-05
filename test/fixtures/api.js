@@ -7,8 +7,31 @@ export function simularApi(inicial = null) {
   const respuesta = (datos, status = 200) => ({ status, ok: status >= 200 && status < 300, json: async () => datos });
   const sesion = () => usuario ? respuesta({ usuario, accessToken: 'sesion-de-prueba' }) : respuesta({}, 401);
   const atender = (url, opciones) => {
-    const [recurso, clave] = url.slice('/api/v1/'.length).split('/');
+    const ruta = url.slice('/api/v1/'.length).split('?')[0];
+    const [recurso, clave, subruta] = ruta.split('/');
     const datos = opciones.body ? JSON.parse(opciones.body) : {};
+    if (recurso === 'cupones') {
+      const cupones = [
+        { id: 1, codigo: 'HYPE10', descuento: 5000, activo: true, vence: '2030-12-31' },
+        { id: 2, codigo: 'VENCIDO', descuento: 5000, activo: true, vence: '2020-01-01' },
+        { id: 3, codigo: 'INACTIVO', descuento: 5000, activo: false, vence: '2030-12-31' },
+      ];
+      if (clave === 'validaciones') {
+        const c = cupones.find(x => x.codigo === datos.codigo.toUpperCase());
+        const valido = Boolean(c?.activo && c.vence >= new Date().toISOString().slice(0, 10) && datos.subtotal >= c.descuento);
+        return respuesta({ valido, descuento: valido ? c.descuento : 0, motivo: !c ? 'Cupón inexistente' : !c.activo ? 'Cupón inactivo' : c.vence < new Date().toISOString().slice(0, 10) ? 'Cupón vencido' : 'El subtotal debe cubrir el descuento' });
+      }
+      if (opciones.method === 'GET') return respuesta(cupones);
+      return respuesta(null, 204);
+    }
+    if (recurso === 'despachos') {
+      if (clave === 'modalidades') return respuesta([{ codigo: 'retiro', tarifa: 0, activa: true }, { codigo: 'domicilio', tarifa: 3990, activa: true }, { codigo: 'express', tarifa: 6990, activa: true }]);
+      if (clave === 'validaciones') { const retiro = datos.modalidad === 'retiro'; return respuesta({ valido: retiro || Boolean(datos.direccion.trim()), modalidad: datos.modalidad, tarifa: retiro ? 0 : datos.modalidad === 'express' ? 6990 : 3990, motivo: 'La dirección es obligatoria' }); }
+      if (opciones.method === 'GET') return respuesta([]);
+      return respuesta({ ...datos, id: Date.now() });
+    }
+    if (recurso === 'reportes') return respuesta({ desde: '2026-01-01', hasta: '2026-12-31', ventasBrutas: 0, montosDevueltos: 0, ventasNetas: 0, cantidadDescuentos: 0, ordenesCanceladas: 0 });
+    if (recurso === 'devoluciones') return respuesta([]);
     if (recurso === 'sesion') {
       if (clave === 'renovar') return sesion();
       if (clave === 'salir') { usuario = null; return respuesta(null, 204); }
@@ -26,6 +49,7 @@ export function simularApi(inicial = null) {
     }
     const db = tabla[recurso];
     const id = recurso === 'cuentas' ? clave : Number(clave);
+    if (recurso === 'ventas' && subruta === 'devoluciones' && opciones.method === 'POST') return respuesta({ id: Date.now(), ventaId: Number(clave), linea: datos.linea, cantidad: datos.cantidad, monto: 10000, solicitud: datos.solicitudId, estado: 'Confirmada' }, 201);
     if (opciones.method === 'GET') return respuesta(clave ? db.obtener(id) : db.listar());
     if (opciones.method === 'DELETE') { db.eliminar(id); return respuesta(null, 204); }
     if (opciones.method === 'POST' && recurso === 'ventas') {

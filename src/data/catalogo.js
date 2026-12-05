@@ -54,8 +54,6 @@ export const CATEGORIAS_PRODUCTO = ['Vestuario', 'Calzado', 'Accesorios'];
 export const OPCIONES_ENTREGA = [{ id: 'domicilio', nombre: 'Despacho a domicilio', precio: 3990 }, { id: 'express', nombre: 'Despacho express', precio: 6990 }, { id: 'retiro', nombre: 'Retiro en tienda', precio: 0 }];
 export const TIPOS_USUARIO = ['Cliente', 'Vendedor', 'Administrador'];
 
-export const CUPONES_VALIDOS = ['HYPE10', 'DESCUENTO10', 'SEPTIEMBRE10'];
-export const DESCUENTO_CUPON = 5000;
 
 export const ITEMS_MENU = [
   { etiqueta: 'Clases', tipo: 'ancla', destino: 'clases' },

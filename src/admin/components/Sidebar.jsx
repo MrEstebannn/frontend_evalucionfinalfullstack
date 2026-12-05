@@ -17,6 +17,9 @@ const MENU = [
   { vista: 'categorias', icono: 'tags', etiqueta: 'Categorías' },
   { vista: 'usuarios', icono: 'people', etiqueta: 'Usuarios', activas: ['usuarios', 'usuario-form', 'usuario-detalle'] },
   { vista: 'reportes', icono: 'bar-chart-line', etiqueta: 'Reportes' },
+  { vista: 'despachos', icono: 'truck', etiqueta: 'Despachos' },
+  { vista: 'devoluciones', icono: 'arrow-return-left', etiqueta: 'Devoluciones' },
+  { vista: 'cupones', icono: 'ticket-perforated', etiqueta: 'Cupones' },
   { vista: 'perfil', icono: 'person-circle', etiqueta: 'Perfil' },
 ];
 
@@ -27,6 +30,8 @@ export default function Sidebar({ vendedor, ruta, ir, abierto, onSalirATienda, o
   const items = vendedor ? [
     { vista: 'productos', icono: 'box-seam', etiqueta: 'Productos', activas: ['productos', 'producto-detalle'] },
     MENU[1],
+    MENU.find(x => x.vista === 'despachos'),
+    MENU.find(x => x.vista === 'devoluciones'),
   ] : MENU;
   return (
     <>

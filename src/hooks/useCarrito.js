@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CUPONES_VALIDOS, DESCUENTO_CUPON } from '../data/catalogo';
 import { precioFinal } from '../utils/ofertas';
 
 const CLAVE_CARRITO = 'hype_cart';
@@ -17,7 +16,7 @@ const nuevoId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 export function useCarrito(productos, notificar) {
   const [items, setItems] = useState(leerCarrito);
   const [cupon, setCupon] = useState('');
-  const descuento = cupon ? DESCUENTO_CUPON : 0;
+  const [descuento, setDescuento] = useState(0);
 
   useEffect(() => {
     try {
@@ -28,6 +27,7 @@ export function useCarrito(productos, notificar) {
   const cantidadTotal = useMemo(() => items.reduce((acc, i) => acc + i.cantidad, 0), [items]);
   const subtotal = useMemo(() => items.reduce((acc, i) => acc + i.precio * i.cantidad, 0), [items]);
   const total = Math.max(subtotal - descuento, 0);
+  useEffect(() => { if (descuento > subtotal) { setCupon(''); setDescuento(0); } }, [subtotal, descuento]);
 
   const cantidadDeProducto = (idProducto) =>
     items.filter((i) => i.idProducto === idProducto).reduce((s, i) => s + i.cantidad, 0);
@@ -92,15 +92,17 @@ export function useCarrito(productos, notificar) {
 
   const eliminarItem = (idItem) => setItems((prev) => prev.filter((i) => i.id !== idItem));
 
-  const aplicarCupon = (codigo) => {
-    const valido = CUPONES_VALIDOS.includes(codigo.trim().toUpperCase());
+  const aplicarCupon = (codigo, monto) => {
+    const valido = Boolean(codigo?.trim()) && Number.isInteger(monto) && monto > 0 && monto <= subtotal;
     setCupon(valido ? codigo.trim().toUpperCase() : '');
+    setDescuento(valido ? monto : 0);
     return valido;
   };
 
   const vaciarCarrito = () => {
     setItems([]);
     setCupon('');
+    setDescuento(0);
   };
 
   return {

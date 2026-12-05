@@ -5,10 +5,10 @@ export function opcionDeEntrega(id) {
   return OPCIONES_ENTREGA.find((opcion) => opcion.id === id) ?? OPCIONES_ENTREGA[0];
 }
 
-export function resumenDeCompra({ items = [], descuento = 0, opcionEntrega } = {}) {
+export function resumenDeCompra({ items = [], descuento = 0, opcionEntrega, tarifa } = {}) {
   const subtotal = items.reduce((suma, item) => suma + item.precio * item.cantidad, 0);
   const descuentoAplicado = Math.min(descuento, subtotal);
-  const envio = opcionDeEntrega(opcionEntrega).precio;
+  const envio = tarifa ?? opcionDeEntrega(opcionEntrega).precio;
 
   return {
     subtotal,

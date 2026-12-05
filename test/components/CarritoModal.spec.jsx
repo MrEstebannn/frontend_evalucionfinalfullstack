@@ -20,14 +20,26 @@ describe('components/carrito/CarritoModal', () => {
     await abrir();
     await completarAccion(() => fireEvent.change(screen.getByPlaceholderText('Ingrese cupón de descuento'), { target: { value: 'FALSO' } }));
     await completarAccion(() => fireEvent.click(screen.getByRole('button', { name: 'APLICAR' })));
-    expect(screen.queryByText(/Cupón inválido/)).not.toBeNull();
+    expect(screen.queryByText(/Cupón inexistente/)).not.toBeNull();
+  });
+
+  it('muestra claramente cupones vencidos e inactivos', async () => {
+    await abrir();
+    const entrada = screen.getByPlaceholderText('Ingrese cupón de descuento');
+    await completarAccion(() => fireEvent.change(entrada, { target: { value: 'VENCIDO' } }));
+    await completarAccion(() => fireEvent.click(screen.getByRole('button', { name: 'APLICAR' })));
+    expect(screen.getByRole('status').textContent).toContain('Cupón vencido');
+    await completarAccion(() => fireEvent.change(entrada, { target: { value: 'INACTIVO' } }));
+    await completarAccion(() => fireEvent.click(screen.getByRole('button', { name: 'APLICAR' })));
+    expect(screen.getByRole('status').textContent).toContain('Cupón inactivo');
   });
 
   it('un cupón válido muestra la confirmación y el descuento', async () => {
+    localStorage.setItem('hype_cart', JSON.stringify([{ id: 'test', idProducto: 101, nombre: 'Producto', precio: 10000, cantidad: 1 }]));
     await abrir();
     await completarAccion(() => fireEvent.change(screen.getByPlaceholderText('Ingrese cupón de descuento'), { target: { value: 'hype10' } }));
     await completarAccion(() => fireEvent.click(screen.getByRole('button', { name: 'APLICAR' })));
-    expect(screen.queryByText('¡Cupón de $5.000 aplicado correctamente!')).not.toBeNull();
+    expect(screen.queryByText(/Cupón aplicado: descuento de \$5.000/)).not.toBeNull();
     expect(screen.queryByText(/Descuento aplicado/)).not.toBeNull();
   });
 
