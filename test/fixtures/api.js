@@ -17,6 +17,7 @@ export function simularApi(inicial = null) {
     const ruta = url.slice('/api/v1/'.length).split('?')[0];
     const [recurso, clave, subruta] = ruta.split('/');
     const datos = opciones.body ? JSON.parse(opciones.body) : {};
+    if (recurso === 'reservas') return respuesta([]);
     if (recurso === 'agenda') return respuesta(CLASES);
     if (recurso === 'planes') return respuesta(clave === 'propias' ? [] : MEMBRESIAS);
     if (recurso === 'cesta') {

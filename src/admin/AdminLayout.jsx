@@ -25,7 +25,10 @@ import DevolucionesView from './views/DevolucionesView';
 import PublicacionesView from './views/PublicacionesView';
 import { ClasesAdminView, MembresiasAdminView } from './views/CatalogoAcademiaView';
 
+import InscripcionesAdminView from './views/InscripcionesAdminView';
+
 const VISTAS = {
+  inscripciones: { Componente: InscripcionesAdminView, migas: ['Inscripciones'] },
   clases: { Componente: ClasesAdminView, migas: ['Clases de danza'] },
   membresias: { Componente: MembresiasAdminView, migas: ['Planes de membresía'] },
   publicaciones: { Componente: PublicacionesView, migas: ['Publicaciones'] },

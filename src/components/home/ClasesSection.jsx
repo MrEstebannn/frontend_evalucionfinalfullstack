@@ -1,9 +1,10 @@
 import useRecurso from '../../hooks/useRecurso';
 import { useTienda } from '../../context/TiendaContext';
 import ClaseCard from './ClaseCard';
+import MisInscripciones from './MisInscripciones';
 
 export default function ClasesSection({ onAbrirCarrito }) {
-  const { carrito } = useTienda();
+  const { carrito, sesion } = useTienda();
   const { datos = [], cargando, error } = useRecurso('agenda');
 
   const inscribir = (clase) => {
@@ -22,6 +23,9 @@ export default function ClasesSection({ onAbrirCarrito }) {
           <ClaseCard key={clase.id} clase={clase} onInscribir={inscribir} />
         ))}
       </div>
+      {sesion.usuario?.tipo === 'Cliente' && (
+        <MisInscripciones key={sesion.usuario.run} cliente={sesion.usuario.run} clases={datos} />
+      )}
     </div>
   );
 }

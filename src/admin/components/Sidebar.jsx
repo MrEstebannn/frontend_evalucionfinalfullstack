@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 const MENU = [
+  { vista: 'inscripciones', icono: 'calendar-check', etiqueta: 'Inscripciones' },
   { vista: 'clases', icono: 'calendar3', etiqueta: 'Clases de danza' },
   { vista: 'membresias', icono: 'person-badge', etiqueta: 'Planes de membresía' },
   { vista: 'publicaciones', icono: 'newspaper', etiqueta: 'Publicaciones' },
