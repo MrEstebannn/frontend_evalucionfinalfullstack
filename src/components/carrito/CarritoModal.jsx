@@ -9,6 +9,16 @@ function ContenidoCarrito() {
   const [cupon, setCupon] = useState('');
   const [feedback, setFeedback] = useState(null);
 
+  if (carrito.cargando) return <p role="status">Recuperando carrito…</p>;
+  if (carrito.error) return (
+    <div className="alert alert-warning" role="alert">
+      <p>{carrito.error}</p>
+      <button type="button" className="btn btn-outline-dark" onClick={carrito.reintentar}>
+        {carrito.conflicto ? 'Cargar carrito guardado' : 'Reintentar sincronización'}
+      </button>
+    </div>
+  );
+
   const aplicar = async () => {
     try {
       const resultado = await validarCupon(cupon.trim(), carrito.subtotal);
@@ -61,7 +71,7 @@ export default function CarritoModal({ abierto, onCerrar, onPagar }) {
   const footer = (
     <>
       <button type="button" className="btn btn-secondary" onClick={onCerrar}>Seguir Comprando</button>
-      <button type="button" className="btn btn-success fw-bold px-4" disabled={carrito.items.length === 0} onClick={onPagar}>
+      <button type="button" className="btn btn-success fw-bold px-4" disabled={carrito.items.length === 0 || carrito.cargando || Boolean(carrito.error)} onClick={onPagar}>
         PAGAR
       </button>
     </>

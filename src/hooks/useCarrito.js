@@ -94,7 +94,7 @@ export function useCarrito(productos, notificar, run) {
   };
 
   const vaciarCarrito = () => {
-    setItems([]);
+    setItems(() => []);
     setCupon('');
     setDescuento(0);
   };
