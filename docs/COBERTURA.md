@@ -11,3 +11,8 @@ Los recorridos Playwright prueban Chrome con React, Gateway y procesos de negoci
 - El recorrido oficial comprobó stock 5 → 3 → 4, bruto $20.000, devolución $10.000 y venta neta $10.000. La prueba repitió los identificadores de compra y devolución y verificó el CSV.
 - El recorrido de academia comprobó vigencia por compra pagada, reintento de compra, último cupo, clase llena, cancelación con titularidad, recuperación de cesta tras una nueva sesión y ciclo de publicación.
 - Playwright con Chrome de escritorio y tamaño de teléfono comprobó la publicación y la persistencia al recargar el detalle.
+## Verificación con MySQL
+
+MySQL Community Server 8.4.13 ejecutó los quince perfiles de negocio y el Gateway. Los quince Swagger respondieron con contratos propios. En el esquema limpio, la boleta 00000001 mostró $20.000 brutos, stock 4, $10.000 devueltos y $10.000 netos después de devolver una unidad. Se apagó y arrancó MySQL, se repitieron los mismos identificadores y los valores permanecieron iguales.
+
+Chrome, con procesos MySQL activos, comprobó la boleta del administrador al recargar, la boleta de lectura del vendedor y el valor publicado por Reportes en pantalla y CSV. Los recorridos de academia confirmaron publicaciones persistidas, una membresía activa, recuperación de cesta tras recargar y la confirmación y cancelación del cupo desde React. Las adquisiciones iniciales del escenario automatizado de academia se preparan por API; las operaciones de cesta y reserva se ejecutan desde el navegador.

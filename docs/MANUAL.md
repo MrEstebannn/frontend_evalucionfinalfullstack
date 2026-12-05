@@ -32,6 +32,30 @@ Nota. La cuenta administradora guarda un borrador, cambia su contenido y lo publ
 <img alt="Detalle de una noticia en Chrome con tamaño de teléfono" src="capturas/noticia-visitante-movil.png" width="390" style="border:1px solid #000" />
 
 Nota. Un visitante abre el detalle y ve la edición guardada después de recargar.
+**Figura 3. Inscripción confirmada como cliente**
+
+<img alt="Cuenta cliente y reserva confirmada" src="capturas/inscripcion-cliente.png" width="900" style="border:1px solid #000" />
+
+Nota. La cuenta recuperó su cesta tras recargar y reservó un cupo con su membresía pagada.
+
+**Figura 4. Boleta consultada por el administrador**
+
+<img alt="Boleta con una unidad por devolver y $10.000 devueltos" src="capturas/boleta-caso-pauta.png" width="900" style="border:1px solid #000" />
+
+Nota. La boleta conserva el saldo de una unidad y el monto devuelto de $10.000 al recargar.
+
+**Figura 5. Reporte comercial del caso principal**
+
+<img alt="Reporte con $20.000 brutos, $10.000 devueltos y $10.000 netos" src="capturas/reporte-caso-pauta.png" width="900" style="border:1px solid #000" />
+
+Nota. React consulta el rango de la prueba y el CSV devuelve las mismas cifras.
+
+**Figura 6. Boleta de solo lectura del vendedor**
+
+<img alt="Vista de vendedor con el saldo de boleta y sin registro de devolución" src="capturas/boleta-vendedor.png" width="900" style="border:1px solid #000" />
+
+Nota. El vendedor consulta la boleta; el registro de devoluciones se realiza como administrador.
+
 ## Defensa del equipo
 
 | Minutos | Responsable | Demostración |
