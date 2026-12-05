@@ -56,7 +56,7 @@ export default function ReportesView() {
   return (
     <>
       <PageHeader titulo="Reportes" subtitulo="Ventas confirmadas, devoluciones e indicadores del período.">
-        <button type="button" className="btn btn-outline-secondary" onClick={exportar} disabled={!resumen || !periodoConsultado || cargando}><i className="bi bi-download me-2" />Descargar CSV</button>
+        <button type="button" className="btn btn-outline-secondary" onClick={exportar} disabled={!resumen || !periodoConsultado || cargando}><i className="bi bi-download me-2" aria-hidden="true" />Descargar CSV</button>
       </PageHeader>
 
       <form className="card admin-card p-3 mb-4" onSubmit={cargarReporte}><div className="row g-3 align-items-end"><label className="col-sm-4">Desde<input className="form-control" type="date" required value={desde} onChange={e=>setDesde(e.target.value)}/></label><label className="col-sm-4">Hasta<input className="form-control" type="date" required value={hasta} onChange={e=>setHasta(e.target.value)}/></label><div className="col-sm-4"><button className="btn btn-primary w-100" disabled={cargando}>{cargando?'Consultando…':'Consultar período'}</button></div></div></form>
