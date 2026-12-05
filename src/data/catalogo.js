@@ -13,25 +13,6 @@ export const MEMBRESIAS = [
   { id: 4, nombre: 'Clase suelta', descripcion: 'Pago por clase individual.', precio: 25000, unidad: 'clase', color: null, cupoMax: 20, tituloItem: 'Clase Suelta' },
 ];
 
-export const BLOGS = [
-  {
-    id: 1,
-    titulo: 'Beneficios del baile en la salud mental',
-    resumen: 'Bailar libera endorfinas, reduce el estrés y mejora la memoria muscular en todas las edades.',
-    imagen: '/img/beneficios-del-baile.jpg',
-    texto:
-      'Bailar es una de las actividades físicas más completas para el cerebro. Al aprender coreografías, se estimula la memoria y la neuroplasticidad. Además, la práctica continua disminuye significativamente los niveles de cortisol (estrés) y aumenta la serotonina, favoreciendo la autoestima y la conexión interpersonal.',
-  },
-  {
-    id: 2,
-    titulo: 'La evolución del Hip-Hop urbano',
-    resumen: 'Un recorrido histórico sobre cómo la cultura callejera se transformó en una disciplina internacional.',
-    imagen: '/img/evolucion-hiphop.jpg',
-    texto:
-      'Surgido en el Bronx durante los años 70, el Hip-Hop trasciende la música y el baile para convertirse en una forma de expresión social. En Chile, la escena urbana ha crecido exponencialmente, transformando las plazas y academias en semilleros de talento nacional con proyección internacional.',
-  },
-];
-
 export const REGIONES_Y_COMUNAS = [
   {
     region: 'Región Metropolitana de Santiago',
