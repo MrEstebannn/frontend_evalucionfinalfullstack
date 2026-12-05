@@ -1,10 +1,13 @@
 import { productosDB, categoriasDB, usuariosDB, ordenesDB } from './db';
 import { opcionDeEntrega, clienteDeOrden } from '../../src/utils/checkout';
 
+let fallarSiguienteDevolucion = false;
+export function simularFallaSiguienteDevolucion() { fallarSiguienteDevolucion = true; }
+
 export function simularApi(inicial = null) {
   let usuario = inicial;
   const tabla = { articulos: productosDB, familias: categoriasDB, cuentas: usuariosDB, ventas: ordenesDB };
-  const respuesta = (datos, status = 200) => ({ status, ok: status >= 200 && status < 300, json: async () => datos });
+  const respuesta = (datos, status = 200) => ({ status, ok: status >= 200 && status < 300, json: async () => datos, blob: async () => new Blob(['csv']) });
   const sesion = () => usuario ? respuesta({ usuario, accessToken: 'sesion-de-prueba' }) : respuesta({}, 401);
   const atender = (url, opciones) => {
     const ruta = url.slice('/api/v1/'.length).split('?')[0];
@@ -27,7 +30,7 @@ export function simularApi(inicial = null) {
     if (recurso === 'despachos') {
       if (clave === 'modalidades') return respuesta([{ codigo: 'retiro', tarifa: 0, activa: true }, { codigo: 'domicilio', tarifa: 3990, activa: true }, { codigo: 'express', tarifa: 6990, activa: true }]);
       if (clave === 'validaciones') { const retiro = datos.modalidad === 'retiro'; return respuesta({ valido: retiro || Boolean(datos.direccion.trim()), modalidad: datos.modalidad, tarifa: retiro ? 0 : datos.modalidad === 'express' ? 6990 : 3990, motivo: 'La dirección es obligatoria' }); }
-      if (opciones.method === 'GET') return respuesta([]);
+      if (opciones.method === 'GET') return respuesta([{ id: 1, ventaId: 1, modalidad: 'retiro', direccion: '', tarifaHistorica: 0, estado: 'Pendiente' }]);
       return respuesta({ ...datos, id: Date.now() });
     }
     if (recurso === 'reportes') return respuesta({ desde: '2026-01-01', hasta: '2026-12-31', ventasBrutas: 0, montosDevueltos: 0, ventasNetas: 0, cantidadDescuentos: 0, ordenesCanceladas: 0 });
@@ -49,7 +52,10 @@ export function simularApi(inicial = null) {
     }
     const db = tabla[recurso];
     const id = recurso === 'cuentas' ? clave : Number(clave);
-    if (recurso === 'ventas' && subruta === 'devoluciones' && opciones.method === 'POST') return respuesta({ id: Date.now(), ventaId: Number(clave), linea: datos.linea, cantidad: datos.cantidad, monto: 10000, solicitud: datos.solicitudId, estado: 'Confirmada' }, 201);
+    if (recurso === 'ventas' && subruta === 'devoluciones' && opciones.method === 'POST') {
+      if (fallarSiguienteDevolucion) { fallarSiguienteDevolucion = false; return respuesta({ message: 'Respuesta temporalmente no disponible' }, 503); }
+      return respuesta({ id: Date.now(), ventaId: Number(clave), linea: datos.linea, cantidad: datos.cantidad, monto: 10000, solicitud: datos.solicitudId, estado: 'Confirmada' }, 201);
+    }
     if (opciones.method === 'GET') return respuesta(clave ? db.obtener(id) : db.listar());
     if (opciones.method === 'DELETE') { db.eliminar(id); return respuesta(null, 204); }
     if (opciones.method === 'POST' && recurso === 'ventas') {

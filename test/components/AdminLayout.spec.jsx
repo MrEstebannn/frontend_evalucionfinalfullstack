@@ -128,7 +128,7 @@ describe('admin/AdminLayout (panel de administración)', () => {
     await renderPersonal(<AdminLayout usuario={usuariosDB.listar()[0]} />);
     await irA('Usuarios');
     expect(screen.getAllByRole('row').length).toBe(4);
-    fireEvent(window, new PopStateEvent('popstate', { state: { seccion: 'admin', ruta: { vista: 'dashboard' } } }));
+    await completarAccion(() => fireEvent(window, new PopStateEvent('popstate', { state: { seccion: 'admin', ruta: { vista: 'dashboard' } } })));
     expect(screen.getByRole('heading', { name: 'Dashboard' })).not.toBeNull();
   });
 });

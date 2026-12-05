@@ -22,7 +22,7 @@ describe('App (historial del navegador)', () => {
     await renderConTienda(<App />);
     await irANosotros();
     expect(screen.queryByText('Sobre HYPE ACADEMIC')).not.toBeNull();
-    fireEvent(window, new PopStateEvent('popstate', { state: { seccion: 'inicio' } }));
+    await completarAccion(() => fireEvent(window, new PopStateEvent('popstate', { state: { seccion: 'inicio' } })));
     expect(screen.queryByText('Nuestras clases')).not.toBeNull();
     expect(screen.queryByText('Sobre HYPE ACADEMIC')).toBeNull();
   });
@@ -38,16 +38,18 @@ describe('App (historial del navegador)', () => {
     await renderConTienda(<App />);
     await completarAccion(() => fireEvent.click(screen.getByLabelText('Abrir menú')));
     await completarAccion(() => fireEvent.click(screen.getByRole('button', { name: /Tienda & Productos/ })));
+    await screen.findByRole('heading', { name: 'Tienda de Productos' });
     await completarAccion(() => fireEvent.click(screen.getAllByRole('button', { name: 'Ver Detalle' })[0]));
+    await screen.findByRole('heading', { name: 'Zapatillas de Ballet Profesional' });
     expect(window.history.state).toEqual({ seccion: 'producto-detalle', params: { id: 101 } });
-    fireEvent(window, new PopStateEvent('popstate', { state: { seccion: 'producto-detalle', params: { id: 103 } } }));
+    await completarAccion(() => fireEvent(window, new PopStateEvent('popstate', { state: { seccion: 'producto-detalle', params: { id: 103 } } })));
     expect(screen.getByRole('heading', { name: 'Pants Urban Hip-Hop' })).not.toBeNull();
   });
   it('Atrás cierra los modales abiertos', async () => {
     await renderConTienda(<App />);
     await completarAccion(() => fireEvent.click(screen.getByText('Iniciar Sesión')));
     expect(screen.queryByRole('dialog')).not.toBeNull();
-    fireEvent(window, new PopStateEvent('popstate', { state: { seccion: 'inicio' } }));
+    await completarAccion(() => fireEvent(window, new PopStateEvent('popstate', { state: { seccion: 'inicio' } })));
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

@@ -19,9 +19,9 @@ export async function renderConTienda(ui, usuario = null) {
   return vista;
 }
 
-export function renderVista(Vista, { ruta = {}, ir = () => {}, admin = null } = {}) {
+export function renderVista(Vista, { ruta = {}, ir = () => {}, admin = null, vendedor = false } = {}) {
   return renderConTienda(
-    <AdminNavContext.Provider value={{ ruta: { vista: 'prueba', ...ruta }, ir, admin }}>
+    <AdminNavContext.Provider value={{ ruta: { vista: 'prueba', ...ruta }, ir, admin, vendedor }}>
       <Vista />
     </AdminNavContext.Provider>, usuariosDB.listar()[0]
   );

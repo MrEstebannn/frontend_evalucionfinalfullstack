@@ -22,7 +22,7 @@ export default function CuponesView() {
   const borrar = async c => {if(!window.confirm(`¿Eliminar el cupón ${c.codigo}?`))return;try{await api(`cupones/${c.id}`,'DELETE');setOk('Cupón eliminado.');await cargar();}catch(e){setError(e.message);}};
   return <><PageHeader titulo="Cupones" subtitulo="Administra los descuentos disponibles en el checkout."/>
     {(error||ok)&&<div className={`alert ${error?'alert-danger':'alert-success'}`} role={error?'alert':'status'}>{error||ok}</div>}
-    <form className="card admin-card p-3 mb-4" onSubmit={guardar}><h2 className="h5">{id?'Editar cupón':'Nuevo cupón'}</h2><div className="row g-3">
+    <form noValidate className="card admin-card p-3 mb-4" onSubmit={guardar}><h2 className="h5">{id?'Editar cupón':'Nuevo cupón'}</h2><div className="row g-3">
       <label className="col-md-4">Código<input className="form-control" name="codigo" maxLength="40" required value={form.codigo} onChange={cambiar}/></label>
       <label className="col-md-3">Descuento (CLP)<input className="form-control" name="descuento" type="number" min="1" step="1" required value={form.descuento} onChange={cambiar}/></label>
       <label className="col-md-3">Vencimiento<input className="form-control" name="vence" type="date" value={form.vence} onChange={cambiar}/></label>

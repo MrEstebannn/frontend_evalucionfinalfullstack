@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTienda } from '../../context/TiendaContext';
 import { descargarReporte } from '../../api/tienda';
 import { formatoCLP } from '../../utils/formato';
@@ -18,10 +18,25 @@ export default function ReportesView() {
   const [desde, setDesde] = useState(hoy.slice(0, 8) + '01');
   const [hasta, setHasta] = useState(hoy);
   const [resumen, setResumen] = useState(null);
+  const [periodoConsultado, setPeriodoConsultado] = useState(null);
   const [errorReporte, setErrorReporte] = useState('');
+  const [cargando, setCargando] = useState(false);
+  const solicitudConsulta = useRef(0);
   const cargarReporte = async (e) => {
     e?.preventDefault(); setErrorReporte('');
-    try { setResumen(await reporteVentas(desde, hasta)); } catch (error) { setErrorReporte(error.message); }
+    const actual = ++solicitudConsulta.current;
+    setCargando(true);
+    try {
+      const datos = await reporteVentas(desde, hasta);
+      if (actual === solicitudConsulta.current) {
+        setResumen(datos);
+        setPeriodoConsultado({ desde, hasta });
+      }
+    } catch (error) {
+      if (actual === solicitudConsulta.current) setErrorReporte(error.message);
+    } finally {
+      if (actual === solicitudConsulta.current) setCargando(false);
+    }
   };
   useEffect(() => { cargarReporte(); }, []);
 
@@ -32,7 +47,8 @@ export default function ReportesView() {
 
   const exportar = async () => {
     try {
-      const blob = await descargarReporte(desde, hasta); const url = URL.createObjectURL(blob);
+      if (!periodoConsultado) return;
+      const blob = await descargarReporte(periodoConsultado.desde, periodoConsultado.hasta); const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = 'reporte-ventas.csv'; a.click(); URL.revokeObjectURL(url);
     } catch (error) { setErrorReporte(error.message); }
   };
@@ -40,11 +56,12 @@ export default function ReportesView() {
   return (
     <>
       <PageHeader titulo="Reportes" subtitulo="Ventas confirmadas, devoluciones e indicadores del período.">
-        <button type="button" className="btn btn-outline-secondary" onClick={exportar} disabled={!resumen}><i className="bi bi-download me-2" />Descargar CSV</button>
+        <button type="button" className="btn btn-outline-secondary" onClick={exportar} disabled={!resumen || !periodoConsultado || cargando}><i className="bi bi-download me-2" />Descargar CSV</button>
       </PageHeader>
 
-      <form className="card admin-card p-3 mb-4" onSubmit={cargarReporte}><div className="row g-3 align-items-end"><label className="col-sm-4">Desde<input className="form-control" type="date" required value={desde} onChange={e=>setDesde(e.target.value)}/></label><label className="col-sm-4">Hasta<input className="form-control" type="date" required value={hasta} onChange={e=>setHasta(e.target.value)}/></label><div className="col-sm-4"><button className="btn btn-primary w-100">Consultar período</button></div></div></form>
+      <form className="card admin-card p-3 mb-4" onSubmit={cargarReporte}><div className="row g-3 align-items-end"><label className="col-sm-4">Desde<input className="form-control" type="date" required value={desde} onChange={e=>setDesde(e.target.value)}/></label><label className="col-sm-4">Hasta<input className="form-control" type="date" required value={hasta} onChange={e=>setHasta(e.target.value)}/></label><div className="col-sm-4"><button className="btn btn-primary w-100" disabled={cargando}>{cargando?'Consultando…':'Consultar período'}</button></div></div></form>
       {errorReporte&&<div className="alert alert-danger" role="alert">{errorReporte}</div>}
+      {resumen&&periodoConsultado&&<p className="text-secondary small" aria-live="polite">Mostrando {periodoConsultado.desde} a {periodoConsultado.hasta}. El CSV descargará este mismo período.</p>}
       {resumen&&<div className="row g-3 mb-4"><div className="col-sm-6 col-xl"><KpiCard icono="cash-stack" titulo="Ventas brutas" valor={formatoCLP(resumen.ventasBrutas)}/></div><div className="col-sm-6 col-xl"><KpiCard icono="arrow-return-left" titulo="Montos devueltos" valor={formatoCLP(resumen.montosDevueltos)}/></div><div className="col-sm-6 col-xl"><KpiCard icono="cash-coin" titulo="Ventas netas" valor={formatoCLP(resumen.ventasNetas)}/></div><div className="col-sm-6 col-xl"><KpiCard icono="ticket-perforated" titulo="Órdenes con descuento" valor={resumen.cantidadDescuentos}/></div><div className="col-sm-6 col-xl"><KpiCard icono="x-circle" titulo="Órdenes canceladas" valor={resumen.ordenesCanceladas}/></div></div>}
 
       <div className="row g-3 mb-4">
