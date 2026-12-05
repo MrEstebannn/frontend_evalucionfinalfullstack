@@ -4,11 +4,14 @@ import { formatoCLP } from '../../utils/formato';
 import { formatoFecha } from '../adminStats';
 import PageHeader from '../components/PageHeader';
 import EstadoBadge from '../components/EstadoBadge';
+import useRecurso from '../../hooks/useRecurso';
 
 export default function BoletaView() {
   const { ordenes, actualizarOrden, notificar } = useTienda();
   const { ruta, ir, vendedor } = useAdminNav();
   const orden = ordenes.find((o) => o.id === ruta.id);
+  const devoluciones = useRecurso(orden ? 'devoluciones' : null);
+  const registradas = (devoluciones.datos ?? []).filter(d => d.ventaId === orden?.id && d.estado === 'Confirmada');
 
   if (!orden) {
     return (
@@ -57,20 +60,31 @@ export default function BoletaView() {
 
           <div className="table-responsive">
             <table className="table align-middle">
-              <thead><tr className="admin-th"><th>Detalle</th><th className="text-end">Precio</th><th className="text-center">Cant.</th><th className="text-end">Subtotal</th></tr></thead>
+              <thead><tr className="admin-th"><th>Detalle</th><th className="text-end">Precio</th><th className="text-center">Cant.</th><th className="text-end">Subtotal</th><th className="text-center">Unidades por devolver</th></tr></thead>
               <tbody>
-                {orden.items.map((i) => (
-                  <tr key={i.nombre}>
+                {orden.items.map((i, indice) => (
+                  <tr key={indice}>
                     <td>{i.nombre}</td>
                     <td className="text-end">{formatoCLP(i.precio)}</td>
                     <td className="text-center">{i.cantidad}</td>
                     <td className="text-end">{formatoCLP(i.precio * i.cantidad)}</td>
+                    <td className="text-center">
+                      {i.idProducto && orden.estado === 'Pagada' && devoluciones.datos
+                        ? Math.max(0, i.cantidad - registradas.filter(d => d.linea === indice).reduce((total, d) => total + d.cantidad, 0))
+                        : '—'}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
+          {devoluciones.error && <p role="alert" className="alert alert-warning">No se pudo consultar el saldo de devoluciones.</p>}
+          {devoluciones.datos && <p>Monto devuelto: {formatoCLP(registradas.reduce((total, d) => total + d.monto, 0))}</p>}
+          {!vendedor && orden.estado === 'Pagada' && orden.items.some(i => i.idProducto) && (
+            <button type="button" className="btn btn-outline-secondary no-print mb-3"
+              onClick={() => ir('devoluciones', { venta: orden.id })}>Registrar devolución</button>
+          )}
           <div className="ms-auto" style={{ maxWidth: 280 }}>
             <div className="d-flex justify-content-between"><span>Subtotal</span><span>{formatoCLP(orden.subtotal)}</span></div>
             {orden.descuento > 0 && <div className="d-flex justify-content-between text-success"><span>Descuento</span><span>-{formatoCLP(orden.descuento)}</span></div>}

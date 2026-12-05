@@ -8,10 +8,10 @@ import { formatoCLP } from '../../utils/formato';
 const uuid = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
 export default function DevolucionesView() {
-  const { vendedor } = useAdminNav();
+  const { vendedor, ruta } = useAdminNav();
   const { ordenes, registrarDevolucion } = useTienda();
   const [lista, setLista] = useState([]);
-  const [venta, setVenta] = useState('');
+  const [venta, setVenta] = useState(() => String(ruta?.venta ?? ''));
   const [linea, setLinea] = useState('0');
   const [cantidad, setCantidad] = useState('1');
   const [error, setError] = useState('');
