@@ -5,10 +5,10 @@ export default function Campo({ id, label, as: Etiqueta = 'input', error = false
   return (
     <div className={claseContenedor}>
       <label htmlFor={id} className="form-label fw-semibold">{label}</label>
-      <Etiqueta id={id} className={`${claseBase} ${estado}`} {...resto}>
+      <Etiqueta id={id} aria-invalid={error || undefined} aria-describedby={error && feedback ? id + "-error" : undefined} className={`${claseBase} ${estado}`} {...resto}>
         {children}
       </Etiqueta>
-      {feedback && <div className="invalid-feedback">{feedback}</div>}
+      {feedback && <div id={id + "-error"} className="invalid-feedback">{feedback}</div>}
     </div>
   );
 }

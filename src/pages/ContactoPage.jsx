@@ -22,9 +22,9 @@ export default function ContactoPage() {
         <p className="text-center text-muted mb-4">Déjanos tus mensajes o dudas y te responderemos a la brevedad.</p>
 
         <form onSubmit={enviar(alExito)} noValidate>
-          <Campo id="contactoNombre" name="nombre" label="Nombre Completo" maxLength={100} value={valores.nombre} onChange={onChange}
+          <Campo id="contactoNombre" name="nombre" autoComplete="name" label="Nombre Completo" maxLength={100} value={valores.nombre} onChange={onChange}
             feedback="El nombre es requerido (máximo 100 caracteres)." {...estado('nombre')} />
-          <Campo id="contactoCorreo" name="correo" type="email" label="Correo Electrónico" maxLength={100} placeholder="ejemplo@gmail.com"
+          <Campo id="contactoCorreo" name="correo" autoComplete="email" type="email" label="Correo Electrónico" maxLength={100} placeholder="ejemplo@gmail.com"
             value={valores.correo} onChange={onChange} feedback="Ingresa un correo válido (@gmail, @hotmail, @yahoo, @duocuc)." {...estado('correo')} />
           <Campo id="contactoComentario" name="comentario" as="textarea" rows={4} maxLength={500} label="Comentario"
             value={valores.comentario} onChange={onChange} feedback="El comentario es requerido (máximo 500 caracteres)." {...estado('comentario')} />
