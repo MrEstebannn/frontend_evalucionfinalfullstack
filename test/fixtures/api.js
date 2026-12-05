@@ -1,6 +1,8 @@
 import { productosDB, categoriasDB, usuariosDB, ordenesDB } from './db';
 import { opcionDeEntrega, clienteDeOrden } from '../../src/utils/checkout';
 
+import { publicaciones } from './publicaciones';
+
 export function simularApi(inicial = null) {
   let usuario = inicial;
   const tabla = { articulos: productosDB, familias: categoriasDB, cuentas: usuariosDB, ventas: ordenesDB };
@@ -10,6 +12,11 @@ export function simularApi(inicial = null) {
     const ruta = url.slice('/api/v1/'.length).split('?')[0];
     const [recurso, clave, subruta] = ruta.split('/');
     const datos = opciones.body ? JSON.parse(opciones.body) : {};
+    if (recurso === 'noticias') {
+      if (!clave) return respuesta(publicaciones);
+      const articulo = publicaciones.find(item => item.id === Number(clave));
+      return articulo ? respuesta(articulo) : respuesta({}, 404);
+    }
     if (recurso === 'cupones') {
       const cupones = [
         { id: 1, codigo: 'HYPE10', descuento: 5000, activo: true, vence: '2030-12-31' },
