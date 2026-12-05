@@ -61,3 +61,16 @@ RNF02 | Consistencia de inventario | Inventario bloquea los productos en orden y
 RNF03 | Reintentos de compra | Reenviar el mismo UUID de solicitud para el mismo titular recupera la orden registrada sin volver a descontar stock.
 RNF04 | Contrato e interoperabilidad | El frontend usa fetch bajo /api/v1. Swagger publica las operaciones y las estructuras JSON. Los errores se comunican mediante estados HTTP.
 RNF05 | Reproducción de pruebas | Maven ejecuta las pruebas de integración sobre H2 aislado. Jasmine/Karma prueba React. Playwright verifica la compra completa con los servidores activos.
+
+## Ampliación de academia
+
+| Requisito | Actor | Aceptación |
+| --- | --- | --- |
+| Administrar clases de danza | Administrador, visitante | La oferta publicada se carga desde Agenda. Gestionar horarios, precio y capacidad. Retirar conserva las reservas. |
+| Administrar y consultar membresías | Administrador, cliente | Mantener planes y mostrar una vigencia por línea de compra pagada, aunque se repita su confirmación. |
+| Reservar y cancelar | Cliente, administrador | Una compra de la clase o un plan vigente habilitan una reserva por cliente y clase. La solicitud repetida conserva el cupo y la cancelación lo libera. |
+| Conservar la cesta | Invitado, cliente | Local para invitado y persistente por cuenta. Al entrar se fusiona por variante conservando la mayor cantidad. |
+| Administrar publicaciones | Administrador, visitante | Los borradores se gestionan en el panel. La tienda muestra las publicaciones después de recargar. |
+| Consultar saldo de la boleta | Administrador, vendedor | La boleta muestra el monto confirmado y las unidades físicas pendientes de devolución. Solo el administrador puede registrar el reintegro. |
+
+El alcance completo incluye Identidad, Cuentas, Categorías, Productos, Inventario, Ventas, Devoluciones, Cupones, Despachos, Reportes, Clases, Membresías, Inscripciones, Carritos y Publicaciones. El Gateway es adicional y conserva los alias que utiliza React.

@@ -41,3 +41,13 @@ La suite usa Chrome. En el panel de stock crítico comprueba una reposición por
 La [especificación de requisitos](docs/ERS.pdf) y su [versión editable](docs/ERS.md) recogen los criterios de aceptación. El documento de APIs e Integración está en el repositorio backend. Millaray cierra los cinco documentos y los dos README después de integrar sus servicios y los de Matías. Matías le entrega los contratos Swagger y los resultados de las pruebas de su backend.
 
 Los alias públicos incluyen sesion, cuentas, articulos, familias, existencias, ventas, devoluciones, cupones, despachos y reportes bajo /api/v1. El carrito valida cupones en backend; checkout carga las modalidades y tarifas actuales desde Despachos. Administrador gestiona cupones y modalidades. Administrador/Vendedor administran estados de despacho y consultan devoluciones; el cliente conserva el contrato para consultar solo las propias. Reportes consume JSON filtrado por período y descarga CSV generado por backend. `TiendaContext` mantiene `registrarDevolucion(id, {solicitudId, linea, cantidad})`. El OpenAPI con ejemplos y el caso completo están en el repositorio backend.
+
+## Entrega y academia
+
+Clona ambos repositorios en carpetas hermanas y abre la carpeta superior en VS Code. Arranca el backend con `./iniciar.ps1` en PowerShell y luego ejecuta `npm.cmd ci` y `npm.cmd run dev` en el frontend. La tienda abre en http://127.0.0.1:5173.
+
+- [ERS](docs/ERS.md)
+- [Manual de usuario](docs/MANUAL.md)
+- [Cobertura de pruebas](docs/COBERTURA.md)
+- [Documentación de APIs](https://github.com/MrEstebannn/backend_evalucionfinalfullstack/blob/millaray/cierre-academia/docs/API.md)
+- [APIs e Integración](https://github.com/MrEstebannn/backend_evalucionfinalfullstack/blob/millaray/cierre-academia/docs/APIs%20e%20integraci%C3%B3n.md)
