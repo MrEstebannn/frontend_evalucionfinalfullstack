@@ -22,7 +22,10 @@ import CuponesView from './views/CuponesView';
 import DespachosView from './views/DespachosView';
 import DevolucionesView from './views/DevolucionesView';
 
+import PublicacionesView from './views/PublicacionesView';
+
 const VISTAS = {
+  publicaciones: { Componente: PublicacionesView, migas: ['Publicaciones'] },
   'producto-detalle': { Componente: ProductoConsulta, migas: ['Productos', 'Detalle'] },
   dashboard: { Componente: DashboardView, migas: ['Dashboard'] },
   ordenes: { Componente: OrdenesView, migas: ['Órdenes / Boletas'] },
