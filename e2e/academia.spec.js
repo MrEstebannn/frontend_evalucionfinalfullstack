@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { randomInt, randomUUID } from 'node:crypto';
 
 const boton = (pagina, nombre) => pagina.getByRole('button', { name: nombre, exact: true });
 
@@ -52,4 +53,55 @@ test('el administrador publica y el visitante móvil comprueba la edición persi
     await admin.close();
     await visitante.close();
   }
+});
+test('el cliente recupera su carrito y confirma un cupo con membresía pagada', async ({ page, request }) => {
+  test.setTimeout(120000);
+  const run = String(randomInt(220000000, 230000000));
+  const correo = 'academia.chrome.' + run + '@gmail.com';
+  const password = 'PruebaAcademia42';
+  const datosCliente = { run, correo, password, nombre: 'Cliente', apellidos: 'Academia' };
+  const registro = await request.post('/api/v1/sesion/registro', {
+    data: { ...datosCliente, region: 'Región Metropolitana de Santiago', comuna: 'Santiago', direccion: '' },
+  });
+  expect(registro.status()).toBe(201);
+  const login = await request.post('/api/v1/sesion/login', { data: { correo, password } });
+  expect(login.ok()).toBeTruthy();
+  const headers = { Authorization: 'Bearer ' + (await login.json()).accessToken };
+  const [plan] = await (await request.get('/api/v1/planes')).json();
+  const [clase] = await (await request.get('/api/v1/agenda')).json();
+  const compra = await request.post('/api/v1/ventas', {
+    headers,
+    data: {
+      solicitud: randomUUID(), entrega: { nombre: 'Cliente', apellidos: 'Academia', correo, opcionEntrega: 'retiro' },
+      items: [{ tipoAcademia: 'plan', idAcademia: plan.id, nombre: plan.tituloItem, cantidad: 1 }],
+    },
+  });
+  expect(compra.status()).toBe(201);
+
+  await page.goto('/');
+  await boton(page, 'Iniciar Sesión').click();
+  await page.getByLabel('Correo Electrónico').fill(correo);
+  await page.getByLabel('Contraseña', { exact: true }).fill(password);
+  await boton(page, 'Ingresar').click();
+  await expect(page.getByTestId('usuario-activo')).toBeVisible({ timeout: 30000 });
+  await expect(page.getByText(plan.tituloItem + ' · Activa', { exact: false })).toBeVisible({ timeout: 20000 });
+  const tarjeta = page.locator('.card').filter({ has: page.getByRole('heading', { name: clase.nombre, exact: true }) });
+  const guardado = page.waitForResponse(respuesta => respuesta.url().endsWith('/api/v1/cesta/propio') && respuesta.request().method() === 'PUT');
+  await boton(tarjeta, 'Inscribirme').click();
+  expect((await guardado).ok()).toBeTruthy();
+  await expect(page.getByRole('dialog').getByText(clase.nombre, { exact: true })).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByTestId('usuario-activo')).toBeVisible({ timeout: 30000 });
+  await page.getByRole('button', { name: /Carrito/ }).click();
+  await expect(page.getByRole('dialog').getByText(clase.nombre, { exact: true })).toBeVisible({ timeout: 15000 });
+  await boton(page.getByRole('dialog'), 'Seguir Comprando').click();
+
+  await page.getByLabel('Clase para reservar').selectOption(String(clase.id));
+  await boton(page, 'Reservar cupo').click();
+  await expect(page.getByText('Inscripción confirmada.', { exact: true })).toBeVisible({ timeout: 20000 });
+  await page.getByRole('heading', { name: 'Mis inscripciones' }).scrollIntoViewIfNeeded();
+  await page.screenshot({ path: test.info().outputPath('inscripcion-cliente.png') });
+  await boton(page, 'Cancelar inscripción').click();
+  await expect(page.getByText('Inscripción cancelada.', { exact: true })).toBeVisible({ timeout: 20000 });
 });
