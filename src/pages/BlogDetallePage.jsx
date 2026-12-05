@@ -1,7 +1,7 @@
 import usePublicaciones from '../hooks/usePublicaciones';
 
 export default function BlogDetallePage({ id, onVolver }) {
-  const { datos: blog, error, cargando } = usePublicaciones('publicaciones/' + id);
+  const { datos: blog, error, cargando } = usePublicaciones('noticias/' + id);
   if (cargando) return <p className="container my-5 pt-5" role="status">Cargando publicación…</p>;
 
   if (!blog) {

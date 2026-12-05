@@ -16,7 +16,7 @@ export default function PublicacionesView() {
   const [ocupado, setOcupado] = useState(true);
 
   useEffect(() => {
-    api('publicaciones/gestion').then(setArticulos)
+    api('noticias/gestion').then(setArticulos)
       .catch(fallo => setError(fallo.message)).finally(() => setOcupado(false));
   }, []);
 
@@ -27,8 +27,8 @@ export default function PublicacionesView() {
     setError('');
     try {
       const guardado = await (id
-        ? api('publicaciones/' + id, 'PUT', entrada)
-        : api('publicaciones', 'POST', entrada));
+        ? api('noticias/' + id, 'PUT', entrada)
+        : api('noticias', 'POST', entrada));
       setArticulos(actuales => id
         ? actuales.map(articulo => articulo.id === id ? guardado : articulo)
         : [...actuales, guardado]);
@@ -45,7 +45,7 @@ export default function PublicacionesView() {
     setOcupado(true);
     setError('');
     try {
-      await api('publicaciones/' + articulo.id, 'DELETE');
+      await api('noticias/' + articulo.id, 'DELETE');
       setArticulos(actuales => actuales.filter(item => item.id !== articulo.id));
       if (formulario.id === articulo.id) setFormulario(vacia);
     } catch (fallo) {
