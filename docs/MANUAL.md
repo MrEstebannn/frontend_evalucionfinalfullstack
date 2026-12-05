@@ -32,3 +32,14 @@ Nota. La cuenta administradora guarda un borrador, cambia su contenido y lo publ
 <img alt="Detalle de una noticia en Chrome con tamaño de teléfono" src="capturas/noticia-visitante-movil.png" width="390" style="border:1px solid #000" />
 
 Nota. Un visitante abre el detalle y ve la edición guardada después de recargar.
+## Defensa del equipo
+
+| Minutos | Responsable | Demostración |
+| --- | --- | --- |
+| 0–4 | Esteban | Inicio de sesión, creación de usuario y operaciones de catálogo e inventario a través del Gateway. |
+| 4–9 | Matías | Compra, reintento, stock, devolución y cifras en reporte y CSV. |
+| 9–14 | Millaray | Carrito recuperado, plan vigente, reserva y cancelación, CRUD de noticias y móvil. |
+| 14–15 | Equipo | Puertos Swagger, evidencias y versiones de entrega. |
+| 15–20 | Equipo | Preguntas sobre los commits, roles, validaciones, pruebas y persistencia. |
+
+Para defender tu aporte, abre el formulario de reserva y muestra la etiqueta asociada y la selección requerida. Explica cómo el Gateway convierte reservas en inscripciones, Identidad valida la sesión y la transacción reserva un cupo. Muestra el caso Jasmine de recuperación de cesta y un commit propio. Para la vista responsiva, compara el artículo móvil con el mantenedor de escritorio.
