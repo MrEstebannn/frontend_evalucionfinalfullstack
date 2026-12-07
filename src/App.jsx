@@ -117,7 +117,14 @@ export default function App() {
     } catch (error) { return { ok: false, error: error.message }; }
   };
 
-  const iniciarCheckout = () => irA('checkout');
+  const iniciarCheckout = () => {
+    const directa = carrito.items.find(item => item.tipoAcademia === 'clase');
+    if (directa && (carrito.items.length !== 1 || directa.cantidad !== 1)) {
+      notificar('Compra una clase por separado para confirmar su cupo.', 'danger');
+      return;
+    }
+    irA('checkout');
+  };
   const continuarAlPago = (datos) => {
     setDatosEntrega(datos);
     setModal('pago');
