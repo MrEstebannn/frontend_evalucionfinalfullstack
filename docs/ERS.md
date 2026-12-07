@@ -75,3 +75,23 @@ RNF05 | Reproducción de pruebas | Maven ejecuta las pruebas de integración sob
 
 El alcance completo incluye Identidad, Cuentas, Categorías, Productos, Inventario, Ventas, Devoluciones, Cupones, Despachos, Reportes, Clases, Membresías, Inscripciones, Carritos y Publicaciones. El Gateway es adicional y conserva los alias que utiliza React.
 RF16. La compra directa de una clase confirma la boleta solo después de registrar un cupo. Una clase llena devuelve 409. La compra se procesa de forma individual para confirmar un solo cupo por orden.
+
+## Diagramas de navegación
+
+### Figura 1. Flujo general y acceso por rol
+
+![Figura 1. Flujo general y acceso por rol](figuras/navegacion-general.png)
+
+**Nota.** El visitante navega por la tienda. El inicio de sesión habilita las vistas y acciones de cada rol.
+
+### Figura 2. Navegación de la tienda y validaciones
+
+![Figura 2. Navegación de la tienda y validaciones](figuras/navegacion-tienda.png)
+
+**Nota.** Registro, inicio de sesión, contacto y checkout validan los campos y muestran mensajes si falta información o hay errores.
+
+### Figura 3. Navegación del panel por rol
+
+![Figura 3. Navegación del panel por rol](figuras/navegacion-panel.png)
+
+**Nota.** El administrador registra devoluciones y consulta reportes. El vendedor consulta productos y las boletas en modo lectura.
