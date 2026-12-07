@@ -11,7 +11,7 @@ describe('components/auth/RegistroModal', () => {
     await escribir('RUN (9 dígitos sin puntos ni guión)', '19011022K');
     await escribir('Nombre', 'Juan');
     await escribir('Apellidos', 'Pérez Soto');
-    await escribir('Correo Electrónico', 'juan@duocuc.cl');
+    await escribir('Correo Electrónico', 'juan@duoc.cl');
     await escribir('Contraseña', 'abcd');
     await escribir('Confirmar Contraseña', 'abcd');
     await escribir('Región', REGION);

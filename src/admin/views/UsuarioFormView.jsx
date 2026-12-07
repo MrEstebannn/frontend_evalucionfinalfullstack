@@ -58,7 +58,7 @@ function FormularioUsuario({ usuario }) {
           <Campo id="usrApellidos" name="apellidos" label="Apellidos" maxLength={100} value={valores.apellidos} onChange={onChange} feedback="Apellidos requeridos (máx 100 caracteres y máx 2 espacios)." {...estado('apellidos')} />
         </div>
         <div className="col-md-6">
-          <Campo id="usrCorreo" name="correo" type="email" label="Correo electrónico" maxLength={100} value={valores.correo} onChange={onChange} feedback="Correo válido requerido (@gmail, @hotmail, @yahoo, @duocuc)." {...estado('correo')} />
+          <Campo id="usrCorreo" name="correo" type="email" label="Correo electrónico" maxLength={100} value={valores.correo} onChange={onChange} feedback="Correo válido requerido (@gmail.com, @duoc.cl, @profesor.duoc.cl)." {...estado('correo')} />
         </div>
         {!editando && <div className="col-md-6"><Campo id="usrClave" name="password" label="Contraseña inicial" type="password" value={valores.password} onChange={onChange} /></div>}
         <div className="col-md-3">

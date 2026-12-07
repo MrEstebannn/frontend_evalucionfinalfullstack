@@ -20,16 +20,16 @@ describe('components/auth/LoginModal', () => {
 
   it('actualiza su estado mientras el usuario escribe', () => {
     render(<LoginModal abierto onCerrar={() => {}} onLoginExitoso={() => {}} />);
-    escribir('Correo Electrónico', 'maria@hotmail.com');
-    expect(screen.getByLabelText('Correo Electrónico').value).toBe('maria@hotmail.com');
+    escribir('Correo Electrónico', 'maria@gmail.com');
+    expect(screen.getByLabelText('Correo Electrónico').value).toBe('maria@gmail.com');
   });
 
   it('con datos válidos llama a onLoginExitoso con las credenciales', () => {
     const onLoginExitoso = jasmine.createSpy('onLoginExitoso');
     render(<LoginModal abierto onCerrar={() => {}} onLoginExitoso={onLoginExitoso} />);
-    escribir('Correo Electrónico', 'maria@hotmail.com');
+    escribir('Correo Electrónico', 'maria@gmail.com');
     escribir('Contraseña', '1234');
     fireEvent.click(screen.getByRole('button', { name: 'Ingresar' }));
-    expect(onLoginExitoso).toHaveBeenCalledWith({ correo: 'maria@hotmail.com', password: '1234' });
+    expect(onLoginExitoso).toHaveBeenCalledWith({ correo: 'maria@gmail.com', password: '1234' });
   });
 });

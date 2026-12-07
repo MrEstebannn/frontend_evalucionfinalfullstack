@@ -13,7 +13,7 @@ test('el administrador publica y el visitante móvil comprueba la edición persi
   try {
     await admin.goto('/');
     await boton(admin, 'Iniciar Sesión').click();
-    await admin.getByLabel('Correo Electrónico').fill('admin@duocuc.cl');
+    await admin.getByLabel('Correo Electrónico').fill('admin@duoc.cl');
     await admin.getByLabel('Contraseña', { exact: true }).fill(process.env.HYPE_ADMIN_PASSWORD);
     await boton(admin, 'Ingresar').click();
     await expect(admin.getByTestId('usuario-activo')).toBeVisible({ timeout: 30000 });

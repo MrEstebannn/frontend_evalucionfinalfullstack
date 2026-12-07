@@ -25,13 +25,13 @@ test('registro, compra, persistencia y permisos de los tres roles', async ({ bro
   const admin = await crearPagina();
   const cliente = await crearPagina();
   const vendedor = await crearPagina();
-  const auth = await request.post('/api/v1/sesion/login', { data: { correo: 'admin@duocuc.cl', password: adminClave } });
+  const auth = await request.post('/api/v1/sesion/login', { data: { correo: 'admin@duoc.cl', password: adminClave } });
   expect(auth.ok()).toBeTruthy();
   const headers = { Authorization: 'Bearer ' + (await auth.json()).accessToken };
   let idProducto;
   let idOrden;
   try {
-    await login(admin, 'admin@duocuc.cl', adminClave);
+    await login(admin, 'admin@duoc.cl', adminClave);
     await expect(admin.getByTestId('usuario-activo')).toBeVisible();
     await boton(admin, 'Abrir menú').click();
     await boton(admin, 'Panel Administrador').click();
@@ -87,7 +87,7 @@ test('registro, compra, persistencia y permisos de los tres roles', async ({ bro
     const inventario = await request.get('/api/v1/articulos/' + idProducto);
     expect((await inventario.json()).stock).toBe(3);
 
-    await login(vendedor, 'vendedor@duocuc.cl', vendedorClave);
+    await login(vendedor, 'vendedor@duoc.cl', vendedorClave);
     await expect(vendedor.getByRole('heading', { name: 'Productos', exact: true })).toBeVisible();
     await expect(boton(vendedor, 'Nuevo producto')).toHaveCount(0);
     await vendedor.getByRole('row').filter({ hasText: nombre }).getByText('Ver detalle').click();

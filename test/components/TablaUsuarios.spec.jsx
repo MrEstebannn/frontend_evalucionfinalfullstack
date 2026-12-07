@@ -3,7 +3,7 @@ import TablaUsuarios from '../../src/components/admin/TablaUsuarios';
 
 describe('components/admin/TablaUsuarios', () => {
   const USUARIOS = [
-    { run: '19011022K', nombre: 'Juan', apellidos: 'Pérez', correo: 'juan@duocuc.cl', tipo: 'Administrador', region: 'RM', comuna: 'Santiago' },
+    { run: '19011022K', nombre: 'Juan', apellidos: 'Pérez', correo: 'juan@duoc.cl', tipo: 'Administrador', region: 'RM', comuna: 'Santiago' },
     { run: '201234567', nombre: 'Carlos', apellidos: 'López', correo: 'carlos@gmail.com', tipo: 'Cliente', region: 'RM', comuna: 'Maipú' },
   ];
 

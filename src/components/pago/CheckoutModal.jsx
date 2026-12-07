@@ -47,7 +47,7 @@ function FormularioCheckout({ usuario, onContinuar }) {
         <Campo claseContenedor="col-md-6" id="chkApellidos" name="apellidos" label="Apellidos" maxLength={100} value={valores.apellidos} onChange={onChange}
           feedback="Apellidos requeridos (máx 100 caracteres)." {...estado('apellidos')} />
         <Campo claseContenedor="col-12" id="chkCorreo" name="correo" type="email" label="Correo Electrónico" maxLength={100} placeholder="nombre@gmail.com"
-          value={valores.correo} onChange={onChange} feedback="Correo válido requerido (@gmail, @hotmail, @yahoo, @duocuc)." {...estado('correo')} />
+          value={valores.correo} onChange={onChange} feedback="Correo válido requerido (@gmail.com, @duoc.cl, @profesor.duoc.cl)." {...estado('correo')} />
       </div>
 
       <h6 className="fw-bold mt-2">Dirección de entrega</h6>

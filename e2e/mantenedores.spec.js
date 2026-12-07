@@ -17,7 +17,7 @@ test('el administrador usa los cuatro verbos desde los tres mantenedores', async
   page.on('dialog', dialogo => dialogo.accept());
   await page.goto('/');
   await boton('Iniciar Sesión').click();
-  await page.getByLabel('Correo Electrónico').fill('admin@duocuc.cl');
+  await page.getByLabel('Correo Electrónico').fill('admin@duoc.cl');
   await page.getByLabel('Contraseña', { exact: true }).fill(process.env.HYPE_ADMIN_PASSWORD);
   await boton('Ingresar').click();
   await expect(page.getByTestId('usuario-activo')).toBeVisible();

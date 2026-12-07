@@ -45,7 +45,7 @@ function FormularioRegistro({ onRegistrar }) {
         <Campo claseContenedor="col-md-6" id="regApellidos" name="apellidos" label="Apellidos" maxLength={100}
           value={valores.apellidos} onChange={onChange} feedback="Apellidos requeridos (máx 100 caracteres y máx 2 espacios)." {...estado('apellidos')} />
         <Campo claseContenedor="col-md-6" id="regCorreo" name="correo" type="email" label="Correo Electrónico" maxLength={100} placeholder="nombre@gmail.com"
-          value={valores.correo} onChange={onChange} feedback="Correo válido requerido (@gmail, @hotmail, @yahoo, @duocuc)." {...estado('correo')} />
+          value={valores.correo} onChange={onChange} feedback="Correo válido requerido (@gmail.com, @duoc.cl, @profesor.duoc.cl)." {...estado('correo')} />
         <Campo claseContenedor="col-md-6" id="regPass" name="password" type="password" label="Contraseña" maxLength={10}
           value={valores.password} onChange={onChange} feedback="Contraseña requerida (4 a 10 caracteres)." {...estado('password')} />
         <Campo claseContenedor="col-md-6" id="regPassConfirm" name="passwordConfirm" type="password" label="Confirmar Contraseña"

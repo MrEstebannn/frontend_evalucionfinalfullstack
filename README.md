@@ -15,7 +15,7 @@ Abre http://127.0.0.1:5173. Vite sirve /api/v1 en el mismo origen y lo reenvía 
 
 ## Verificar las cuentas y la compra
 
-La cuenta admin@duocuc.cl gestiona productos, categorías y usuarios. vendedor@duocuc.cl consulta productos y boletas. El registro de la tienda crea clientes. El lanzador del backend genera las claves del personal en data/cuentas-locales.json de esa instalación. La tienda también permite comprar como invitado. Si inventario no responde al confirmar una compra, reintenta con los mismos datos. Durante la sesión de esa pestaña se conservan el UUID y una huella del pedido para recuperar la confirmación sin descontar stock de nuevo. Para demostrar un rechazo del pago simulado utiliza datos de prueba que terminen en 0000.
+La cuenta admin@duoc.cl gestiona productos, categorías y usuarios. vendedor@duoc.cl consulta productos y boletas. El registro de la tienda crea clientes. El lanzador del backend genera las claves del personal en data/cuentas-locales.json de esa instalación. La tienda también permite comprar como invitado. Si inventario no responde al confirmar una compra, reintenta con los mismos datos. Durante la sesión de esa pestaña se conservan el UUID y una huella del pedido para recuperar la confirmación sin descontar stock de nuevo. Para demostrar un rechazo del pago simulado utiliza datos de prueba que terminen en 0000.
 
 ## Pruebas
 

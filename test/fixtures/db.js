@@ -15,8 +15,8 @@ const PRODUCTOS_INICIALES = [
 ];
 
 const USUARIOS_INICIALES = [
-  { run: '19011022K', nombre: 'Juan', apellidos: 'Pérez', correo: 'juan@duocuc.cl', tipo: 'Administrador', region: 'Región Metropolitana de Santiago', comuna: 'Santiago' },
-  { run: '182345678', nombre: 'Maria', apellidos: 'Gómez', correo: 'maria@hotmail.com', tipo: 'Vendedor', region: 'Región Metropolitana de Santiago', comuna: 'Providencia' },
+  { run: '19011022K', nombre: 'Juan', apellidos: 'Pérez', correo: 'juan@duoc.cl', tipo: 'Administrador', region: 'Región Metropolitana de Santiago', comuna: 'Santiago' },
+  { run: '182345678', nombre: 'Maria', apellidos: 'Gómez', correo: 'maria@gmail.com', tipo: 'Vendedor', region: 'Región Metropolitana de Santiago', comuna: 'Providencia' },
   { run: '201234567', nombre: 'Carlos', apellidos: 'López', correo: 'carlos@gmail.com', tipo: 'Cliente', region: 'Región Metropolitana de Santiago', comuna: 'Maipú' },
 ];
 
@@ -125,8 +125,8 @@ const orden = (id, numero, fecha, cliente, items, estado, descuento = 0, envio =
   const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
   return { id, numero, fecha, cliente, items, subtotal, descuento, envio, total: Math.max(subtotal - descuento, 0) + envio, estado };
 };
-const JUAN = { run: '19011022K', nombre: 'Juan Pérez', correo: 'juan@duocuc.cl' };
-const MARIA = { run: '182345678', nombre: 'Maria Gómez', correo: 'maria@hotmail.com' };
+const JUAN = { run: '19011022K', nombre: 'Juan Pérez', correo: 'juan@duoc.cl' };
+const MARIA = { run: '182345678', nombre: 'Maria Gómez', correo: 'maria@gmail.com' };
 const CARLOS = { run: '201234567', nombre: 'Carlos López', correo: 'carlos@gmail.com' };
 
 const ORDENES_INICIALES = [

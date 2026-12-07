@@ -1,10 +1,10 @@
-const DOMINIOS_VALIDOS = ['@gmail.com', '@hotmail.com', '@yahoo.com', '@duocuc.cl', '@duoc.cl', '@profesor.duoc.cl'];
+const CORREO_VALIDO = /^[^@\s]+@(duoc\.cl|profesor\.duoc\.cl|gmail\.com)$/i;
 
 export const contarEspacios = (texto) => (texto.match(/ /g) || []).length;
 
 export function correoValido(correo) {
   const valor = correo.trim().toLowerCase();
-  return valor.length > 0 && valor.length <= 100 && DOMINIOS_VALIDOS.some((d) => valor.endsWith(d));
+  return valor.length > 0 && valor.length <= 100 && CORREO_VALIDO.test(valor);
 }
 
 export function validarContacto({ nombre, correo, comentario }) {

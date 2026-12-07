@@ -24,7 +24,7 @@ function FormularioPerfil({ admin }) {
       <div className="row g-3">
         <div className="col-md-6"><Campo id="perfNombre" name="nombre" label="Nombre" maxLength={50} value={valores.nombre} onChange={onChange} feedback="Nombre requerido." {...estado('nombre')} /></div>
         <div className="col-md-6"><Campo id="perfApellidos" name="apellidos" label="Apellidos" maxLength={100} value={valores.apellidos} onChange={onChange} feedback="Apellidos requeridos." {...estado('apellidos')} /></div>
-        <div className="col-12"><Campo id="perfCorreo" name="correo" type="email" label="Correo electrónico" maxLength={100} value={valores.correo} onChange={onChange} feedback="Correo válido requerido (@gmail, @hotmail, @yahoo, @duocuc)." {...estado('correo')} /></div>
+        <div className="col-12"><Campo id="perfCorreo" name="correo" type="email" label="Correo electrónico" maxLength={100} value={valores.correo} onChange={onChange} feedback="Correo válido requerido (@gmail.com, @duoc.cl, @profesor.duoc.cl)." {...estado('correo')} /></div>
       </div>
       <button type="submit" className="btn btn-primary fw-bold">Guardar cambios</button>
     </form>

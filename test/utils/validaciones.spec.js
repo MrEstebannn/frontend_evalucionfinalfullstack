@@ -15,7 +15,7 @@ describe('utils/validaciones', () => {
 
   describe('correoValido', () => {
     it('acepta dominios permitidos sin importar mayúsculas', () => {
-      expect(correoValido('juan@duocuc.cl')).toBeTrue();
+      expect(correoValido('juan@duoc.cl')).toBeTrue();
       expect(correoValido('MARIA@GMAIL.COM')).toBeTrue();
     });
     it('rechaza dominios no permitidos o vacíos', () => {
@@ -29,19 +29,19 @@ describe('utils/validaciones', () => {
 
   describe('validarLogin', () => {
     it('no devuelve errores con datos válidos', () => {
-      expect(validarLogin({ correo: 'maria@hotmail.com', password: '1234' })).toEqual({});
+      expect(validarLogin({ correo: 'maria@gmail.com', password: '1234' })).toEqual({});
     });
     it('marca solo los campos inválidos', () => {
       expect(validarLogin({ correo: 'x@otro.com', password: 'abc' })).toEqual({ correo: true, password: true });
     });
     it('rechaza contraseñas de más de 72 caracteres', () => {
-      expect(validarLogin({ correo: 'maria@hotmail.com', password: 'a'.repeat(73) })).toEqual({ password: true });
+      expect(validarLogin({ correo: 'maria@gmail.com', password: 'a'.repeat(73) })).toEqual({ password: true });
     });
   });
 
   describe('validarRegistro', () => {
     const VALIDO = {
-      run: '19.011.022-K', nombre: 'Juan', apellidos: 'Pérez Soto', correo: 'juan@duocuc.cl',
+      run: '19.011.022-K', nombre: 'Juan', apellidos: 'Pérez Soto', correo: 'juan@duoc.cl',
       password: 'abcd', passwordConfirm: 'abcd', region: 'Región Metropolitana de Santiago',
       comuna: 'Santiago', direccion: 'Av. Siempre Viva 742',
     };
@@ -93,10 +93,10 @@ describe('utils/validaciones', () => {
 
   describe('validarContacto', () => {
     it('acepta un mensaje válido', () => {
-      expect(validarContacto({ nombre: 'Ana', correo: 'ana@yahoo.com', comentario: 'Hola' })).toEqual({});
+      expect(validarContacto({ nombre: 'Ana', correo: 'ana@gmail.com', comentario: 'Hola' })).toEqual({});
     });
     it('rechaza comentarios de más de 500 caracteres y nombre vacío', () => {
-      const errores = validarContacto({ nombre: ' ', correo: 'ana@yahoo.com', comentario: 'x'.repeat(501) });
+      const errores = validarContacto({ nombre: ' ', correo: 'ana@gmail.com', comentario: 'x'.repeat(501) });
       expect(errores).toEqual({ nombre: true, comentario: true });
     });
   });

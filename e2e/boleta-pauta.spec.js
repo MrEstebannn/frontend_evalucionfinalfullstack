@@ -10,7 +10,7 @@ test('la boleta y el CSV muestran los importes del caso principal', async ({ pag
 
   await page.goto('/');
   await boton(page, 'Iniciar Sesión').click();
-  await page.getByLabel('Correo Electrónico').fill('admin@duocuc.cl');
+  await page.getByLabel('Correo Electrónico').fill('admin@duoc.cl');
   await page.getByLabel('Contraseña', { exact: true }).fill(process.env.HYPE_ADMIN_PASSWORD);
   await boton(page, 'Ingresar').click();
   await expect(page.getByTestId('usuario-activo')).toBeVisible({ timeout: 30000 });
@@ -38,7 +38,7 @@ test('la boleta y el CSV muestran los importes del caso principal', async ({ pag
   await page.screenshot({ path: test.info().outputPath('reporte-caso-pauta.png') });
 
   const sesion = await request.post('/api/v1/sesion/login', {
-    data: { correo: 'vendedor@duocuc.cl', password: process.env.HYPE_SELLER_PASSWORD },
+    data: { correo: 'vendedor@duoc.cl', password: process.env.HYPE_SELLER_PASSWORD },
   });
   const headers = { Authorization: 'Bearer ' + (await sesion.json()).accessToken };
   expect((await request.get('/api/v1/noticias/gestion', { headers })).status()).toBe(403);
@@ -48,7 +48,7 @@ test('la boleta y el CSV muestran los importes del caso principal', async ({ pag
   try {
     await vendedor.goto('/');
     await boton(vendedor, 'Iniciar Sesión').click();
-    await vendedor.getByLabel('Correo Electrónico').fill('vendedor@duocuc.cl');
+    await vendedor.getByLabel('Correo Electrónico').fill('vendedor@duoc.cl');
     await vendedor.getByLabel('Contraseña', { exact: true }).fill(process.env.HYPE_SELLER_PASSWORD);
     await boton(vendedor, 'Ingresar').click();
     await boton(vendedor, 'Órdenes / Boletas').click({ timeout: 30000 });
