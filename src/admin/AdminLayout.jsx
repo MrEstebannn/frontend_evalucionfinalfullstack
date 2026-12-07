@@ -55,7 +55,7 @@ export default function AdminLayout({ usuario, onSalirATienda = () => {}, onCerr
   const { usuarios } = useTienda();
   const vendedor = usuario.tipo === 'Vendedor';
   const inicio = vendedor ? 'productos' : 'dashboard';
-  const permitida = vista => !vendedor || ['productos', 'producto-detalle', 'ordenes', 'boleta', 'despachos', 'devoluciones'].includes(vista);
+  const permitida = vista => !vendedor || ['productos', 'producto-detalle', 'ordenes', 'boleta'].includes(vista);
   const [solicitada, setRuta] = useState(() => estadoActual()?.ruta ?? { vista: inicio });
   const ruta = permitida(solicitada.vista) ? solicitada : { vista: inicio };
   const [menuAbierto, setMenuAbierto] = useState(false);

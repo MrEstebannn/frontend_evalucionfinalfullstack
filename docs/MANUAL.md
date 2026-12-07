@@ -18,7 +18,7 @@
 
 ## Vendedor
 
-Tras iniciar sesión, consulta el catálogo, las órdenes, el seguimiento y el historial de devoluciones según los permisos del panel. El registro de devoluciones, la administración de catálogos y el reporte corresponden al administrador.
+Tras iniciar sesión, el menú muestra Productos y Órdenes / Boletas. Abre una orden para consultar su boleta y su monto devuelto. El registro de devoluciones, la administración de catálogos y el reporte corresponden al administrador.
 ## Evidencia visual
 
 **Figura 1. Publicaciones en el panel de administración**

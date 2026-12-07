@@ -34,8 +34,6 @@ export default function Sidebar({ vendedor, ruta, ir, abierto, onSalirATienda, o
   const items = vendedor ? [
     { vista: 'productos', icono: 'box-seam', etiqueta: 'Productos', activas: ['productos', 'producto-detalle'] },
     MENU.find(x => x.vista === 'ordenes'),
-    MENU.find(x => x.vista === 'despachos'),
-    MENU.find(x => x.vista === 'devoluciones'),
   ] : MENU;
   return (
     <>
