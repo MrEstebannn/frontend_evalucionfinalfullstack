@@ -1,8 +1,8 @@
 # Cobertura y comprobaciones
 
-Cierre de código probado en backend b1a77bb y frontend 1dcd09e. Los commits posteriores ajustan documentación y los recorridos Playwright.
+La versión de cierre del 7 de diciembre se comprobó con el código del backend 7b39cef y del frontend 414e8ea. Los commits posteriores documentan los resultados y adjuntan los contratos y las evidencias.
 
-La suite de componentes Jasmine/Karma en Chrome Headless, con API simulada, completó 285 casos. Cobertura de sentencias 79,83 %, ramas 74,26 %, funciones 77,86 % y líneas 84,39 %. Vite compiló la distribución. Repite con `npm.cmd test`, `npm.cmd run test:coverage` y `npm.cmd run build`.
+La suite de componentes Jasmine/Karma en Chrome Headless, con API simulada, completó 285 casos. Cobertura de sentencias 79,74 %, ramas 74,28 %, funciones 77,79 % y líneas 84,28 %. Vite compiló la distribución. Repite con `npm.cmd test`, `npm.cmd run test:coverage` y `npm.cmd run build`.
 
 El backend compila con Maven. La prueba Spring de publicaciones usa H2 y MockMvc. Las pruebas del Gateway comprueban que los alias se traduzcan al contrato correcto. El backend también ofrece recorridos REST sobre los procesos reales y una prueba que consulta el OpenAPI de los quince puertos.
 
@@ -23,3 +23,6 @@ Chrome, con procesos MySQL activos, comprobó la boleta del administrador al rec
 La versión final pasó 285 pruebas Jasmine/Karma, 8 pruebas Spring, 5 pruebas del Gateway y 15 comprobaciones de Swagger sobre MySQL 8.4.13. En ese motor la prueba de academia verificó GET, POST, PUT y DELETE de la cesta. Comprobó además dos reservas con Básica, el rechazo de una tercera y la recuperación de disponibilidad al cancelar.
 
 Chrome comprobó los cuatro verbos desde React, la recuperación de la cesta, la confirmación y cancelación, y las publicaciones en móvil. A 390 y 1366 píxeles comprobó la reproducción de la guía local, el marco y el enlace del video externo, el vínculo de contacto y la asociación entre campo y error de validación. React compiló después de integrar la guía local.
+## Verificación del 7 de diciembre de 2026
+
+Sobre procesos reales con H2 persistente, dos clientes intentaron comprar en paralelo una clase de un cupo a $5.000. Una solicitud recibió 201 con boleta Pagada y una inscripción, la otra recibió 409. Reintentar la compra exitosa conservó la misma boleta y la única plaza. Se borró INACTIVO y se reinició solo Cupones. El código siguió ausente. La API rechazó example.cl con 400. En Chrome, la cuenta vendedora entró con su correo actualizado y su menú solo mostró Productos y Órdenes / Boletas. El recorrido de MySQL descrito anteriormente corresponde a la compra física y devolución verificadas en la etapa anterior.
