@@ -20,6 +20,11 @@ describe('utils/validaciones', () => {
     });
     it('rechaza dominios no permitidos o vacíos', () => {
       expect(correoValido('juan@otro.com')).toBeFalse();
+      expect(correoValido('juan@example.cl')).toBeFalse();
+      expect(correoValido('juan@duocuc.cl')).toBeFalse();
+      expect(correoValido('juan@hotmail.com')).toBeFalse();
+      expect(correoValido('juan@yahoo.com')).toBeFalse();
+      expect(correoValido('juan@profesor.duoc.cl')).toBeTrue();
       expect(correoValido('')).toBeFalse();
     });
     it('rechaza correos de más de 100 caracteres', () => {
