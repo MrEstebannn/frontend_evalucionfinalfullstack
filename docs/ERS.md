@@ -18,7 +18,7 @@ Administrador | Gestionar catálogo, stock, categorías, cuentas y órdenes. Con
 Responsable | Servicios y alcance
 --- | ---
 Esteban | Autenticación y sesiones, cuentas y roles, categorías, productos e inventario. También mantiene el Gateway.
-Matías | Ventas y boletas, devoluciones, cupones, despachos y reportes. El servicio de compras heredado sostiene la tienda mientras se completa esta parte.
+Matías | Ventas y boletas, devoluciones, cupones, despachos y reportes. Los cinco servicios comerciales están integrados.
 Millaray | Clases, membresías, inscripciones, carritos y publicaciones. Integra las pantallas y cierra los cinco documentos y ambos README con la evidencia del equipo.
 
 ## Requisitos funcionales
@@ -46,11 +46,11 @@ Una línea de compra admite de 1 a 1.000 unidades. Para artículos físicos se c
 ID | Función | Criterio de aceptación
 --- | --- | ---
 RF10 | Alias y roles | El navegador usa el Gateway. Productos, categorías y usuarios admiten los cuatro verbos CRUD desde el panel con una cuenta autorizada.
-RF11 | Devolución comercial | Pendiente del equipo. Registrar la línea, el monto y la cantidad devuelta en la boleta y reponer las unidades una sola vez.
-RF12 | Reporte de ventas netas | Pendiente del equipo. Una compra de $20.000 con devolución de $10.000 queda en $10.000 netos en el reporte y el CSV.
+RF11 | Devolución comercial | Registrar la línea, el monto y la cantidad devuelta en la boleta y reponer las unidades una sola vez.
+RF12 | Reporte de ventas netas | Una compra de $20.000 con devolución de $10.000 queda en $10.000 netos en el reporte y el CSV.
 RF13 | Movimientos de stock | Una reposición suma unidades una sola vez. Las reservas se confirman por lote y el reintegro respeta el saldo original.
 RF14 | Recuperación de compras | Si inventario se desconecta, la compra queda pendiente. Al reconectar, el mismo UUID produce una boleta y un descuento de stock.
-RF15 | Servicios de la academia | Pendiente del equipo. Verificar cupos, membresías, recuperación de carritos y publicación de contenido desde la tienda.
+RF15 | Servicios de la academia | Verificar cupos, membresías, recuperación de carritos y publicación de contenido desde la tienda.
 
 ### Requisitos de calidad
 
@@ -74,3 +74,4 @@ RNF05 | Reproducción de pruebas | Maven ejecuta las pruebas de integración sob
 | Consultar saldo de la boleta | Administrador, vendedor | La boleta muestra el monto confirmado y las unidades físicas pendientes de devolución. Solo el administrador puede registrar el reintegro. |
 
 El alcance completo incluye Identidad, Cuentas, Categorías, Productos, Inventario, Ventas, Devoluciones, Cupones, Despachos, Reportes, Clases, Membresías, Inscripciones, Carritos y Publicaciones. El Gateway es adicional y conserva los alias que utiliza React.
+RF16. La compra directa de una clase confirma la boleta solo después de registrar un cupo. Una clase llena devuelve 409. La compra se procesa de forma individual para confirmar un solo cupo por orden.

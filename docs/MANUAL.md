@@ -3,7 +3,7 @@
 ## Visitante y cliente
 
 1. Abre la tienda, navega a Productos y añade artículos. Puedes comprar productos físicos como invitado.
-2. Inicia sesión o regístrate. Si tu cesta de invitado contiene artículos, se combina con la cuenta. Para una misma variante se conserva la mayor cantidad. Las compras de clases y planes se vinculan a la cuenta.
+2. Inicia sesión o regístrate. Si tu cesta de invitado contiene artículos, se combina con la cuenta. Para una misma variante se conserva la mayor cantidad. Las compras de clases y planes se vinculan a la cuenta. Compra una clase por separado. Si quedan cupos, el pago confirmado genera la inscripción automáticamente. Si se agotaron, la compra se rechaza.
 3. En el inicio, abre Nuestras clases o Tipos de membresía y elige la oferta. Completa checkout, selecciona retiro o despacho y consulta la confirmación. El monto definitivo viene de Ventas.
 4. En Mis membresías revisa el estado y la fecha de término. Básica permite dos reservas semanales y Estándar cuatro. Premium ofrece reservas sin límite semanal, sujetas a cupos. En Mis inscripciones selecciona una clase, reserva y verifica el estado Confirmada. Si necesitas liberar tu cupo, elige Cancelar inscripción.
 5. En Noticias & Blogs abre un artículo publicado. En Nosotros puedes reproducir la guía de reserva sin conexión externa y abrir la clase de The Royal Ballet.

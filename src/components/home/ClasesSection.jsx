@@ -14,7 +14,7 @@ export default function ClasesSection({ onAbrirCarrito }) {
   return (
     <div className="container my-5" id="clases">
       <h1 className="text-center fw-bold mb-2">Nuestras clases</h1>
-      <h5 className="text-center text-muted mb-4 fs-6">Elige el estilo que más te acomode. Cupos limitados por clase.</h5>
+      <h5 className="text-center text-muted mb-4 fs-6">Compra una clase por separado para confirmar tu cupo. Si tienes una membresía vigente, reserva en Mis inscripciones.</h5>
       {cargando && <p role="status">Cargando catálogo…</p>}
       {error && <p role="alert" className="alert alert-warning">{error.message}</p>}
       {!cargando && !error && !datos.length && <p>El catálogo está vacío.</p>}

@@ -40,7 +40,7 @@ La suite usa Chrome. En el panel de stock crítico comprueba una reposición por
 
 La [especificación de requisitos vigente](docs/ERS.md) recoge los criterios de aceptación. Los contratos Swagger, el manual por rol y la evidencia de pruebas se enlazan en la sección Entrega y academia.
 
-Los alias públicos incluyen sesion, cuentas, articulos, familias, existencias, ventas, devoluciones, cupones, despachos y reportes bajo /api/v1. El carrito valida cupones en backend; checkout carga las modalidades y tarifas actuales desde Despachos. Administrador gestiona cupones y modalidades. Administrador/Vendedor administran estados de despacho y consultan devoluciones; el cliente conserva el contrato para consultar solo las propias. Reportes consume JSON filtrado por período y descarga CSV generado por backend. `TiendaContext` mantiene `registrarDevolucion(id, {solicitudId, linea, cantidad})`. El OpenAPI con ejemplos y el caso completo están en el repositorio backend.
+Los alias públicos incluyen sesion, cuentas, articulos, familias, existencias, ventas, devoluciones, cupones, despachos y reportes bajo /api/v1. El carrito valida cupones en backend; checkout carga las modalidades y tarifas actuales desde Despachos. Administrador gestiona cupones y modalidades. El administrador administra estados de despacho y consultan devoluciones; el cliente conserva el contrato para consultar solo las propias. Reportes consume JSON filtrado por período y descarga CSV generado por backend. `TiendaContext` mantiene `registrarDevolucion(id, {solicitudId, linea, cantidad})`. El OpenAPI con ejemplos y el caso completo están en el repositorio backend.
 
 ## Entrega y academia
 
@@ -51,3 +51,4 @@ Clona ambos repositorios en carpetas hermanas y abre la carpeta superior en VS C
 - [Cobertura de pruebas](docs/COBERTURA.md)
 - [Documentación de APIs](https://github.com/MrEstebannn/backend_evalucionfinalfullstack/blob/main/docs/API.md)
 - [APIs e Integración](https://github.com/MrEstebannn/backend_evalucionfinalfullstack/blob/main/docs/APIs%20e%20integraci%C3%B3n.md)
+El vendedor accede a Productos y Órdenes / Boletas, con sus detalles. Los dominios admitidos son duoc.cl, profesor.duoc.cl y gmail.com. El [ERS imprimible](docs/ERS.pdf) se genera desde el documento vigente.
