@@ -40,7 +40,7 @@ La suite usa Chrome. En el panel de stock crítico comprueba una reposición por
 
 La [especificación de requisitos vigente](docs/ERS.md) recoge los criterios de aceptación. Los contratos Swagger, el manual por rol y la evidencia de pruebas se enlazan en la sección Entrega y academia.
 
-Los alias públicos incluyen sesion, cuentas, articulos, familias, existencias, ventas, devoluciones, cupones, despachos y reportes bajo /api/v1. El carrito valida cupones en backend; checkout carga las modalidades y tarifas actuales desde Despachos. Administrador gestiona cupones y modalidades. El administrador administra estados de despacho y consultan devoluciones; el cliente conserva el contrato para consultar solo las propias. Reportes consume JSON filtrado por período y descarga CSV generado por backend. `TiendaContext` mantiene `registrarDevolucion(id, {solicitudId, linea, cantidad})`. El OpenAPI con ejemplos y el caso completo están en el repositorio backend.
+Los alias públicos incluyen sesion, cuentas, articulos, familias, existencias, ventas, devoluciones, cupones, despachos y reportes bajo /api/v1. El carrito valida cupones en backend; checkout carga las modalidades y tarifas actuales desde Despachos. Administrador gestiona cupones y modalidades. El administrador cambia estados de despacho y registra devoluciones. El vendedor consulta el monto devuelto en el detalle de la boleta. El cliente puede consultar sus propias devoluciones mediante el contrato REST. Reportes consume JSON filtrado por período y descarga CSV generado por backend. `TiendaContext` mantiene `registrarDevolucion(id, {solicitudId, linea, cantidad})`. El OpenAPI con ejemplos y el caso completo están en el repositorio backend.
 
 ## Entrega y academia
 
