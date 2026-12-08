@@ -113,4 +113,21 @@ test('el cliente recupera su carrito y confirma un cupo con membresía pagada', 
   await page.screenshot({ path: test.info().outputPath('inscripcion-cliente.png') });
   await boton(page, 'Cancelar inscripción').click();
   await expect(page.getByText('Inscripción cancelada.', { exact: true })).toBeVisible({ timeout: 20000 });
+
+  await boton(tarjeta, 'Inscribirme').click();
+  await boton(page.getByRole('dialog'), 'PAGAR').click();
+  await expect(page.getByText(/Inscripción digital.*Sin costo de envío/)).toBeVisible();
+  await expect(page.getByLabel(/Despacho a domicilio/)).toHaveCount(0);
+  const pagar = page.getByRole('button', { name: /Pagar ahora/ });
+  await expect(pagar).toHaveText('Pagar ahora $' + clase.precio.toLocaleString('es-CL'));
+  await pagar.click();
+  await page.getByLabel('Titular de la Tarjeta').fill('Cliente Academia');
+  await page.getByLabel('Número de Tarjeta').fill('4111111111111111');
+  await page.getByLabel('Expiración (MM/AA)').fill('12/29');
+  await page.getByLabel('CVV').fill('123');
+  const venta = page.waitForResponse(r => r.url().endsWith('/api/v1/ventas') && r.request().method() === 'POST');
+  await boton(page, 'Confirmar Pago').click();
+  const respuesta = await venta;
+  expect(respuesta.status()).toBe(201);
+  expect(await respuesta.json()).toMatchObject({ envio: 0, total: clase.precio, estado: 'Pagada' });
 });
