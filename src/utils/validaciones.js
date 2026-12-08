@@ -18,7 +18,7 @@ export function validarContacto({ nombre, correo, comentario }) {
 export function validarLogin({ correo, password }) {
   const errores = {};
   if (!correoValido(correo)) errores.correo = true;
-  if (!password.trim() || password.length < 4 || password.length > 72) errores.password = true;
+  if (!password.trim() || password.length < 4 || password.length > 10) errores.password = true;
   return errores;
 }
 

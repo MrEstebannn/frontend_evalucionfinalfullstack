@@ -58,7 +58,7 @@ test('el cliente recupera su carrito y confirma un cupo con membresía pagada', 
   test.setTimeout(120000);
   const run = String(randomInt(220000000, 230000000));
   const correo = 'academia.chrome.' + run + '@gmail.com';
-  const password = 'PruebaAcademia42';
+  const password = 'Academia42';
   const datosCliente = { run, correo, password, nombre: 'Cliente', apellidos: 'Academia' };
   const registro = await request.post('/api/v1/sesion/registro', {
     data: { ...datosCliente, region: 'Región Metropolitana de Santiago', comuna: 'Santiago', direccion: '' },

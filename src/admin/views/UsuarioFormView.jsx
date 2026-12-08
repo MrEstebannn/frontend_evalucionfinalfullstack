@@ -60,7 +60,7 @@ function FormularioUsuario({ usuario }) {
         <div className="col-md-6">
           <Campo id="usrCorreo" name="correo" type="email" label="Correo electrónico" maxLength={100} value={valores.correo} onChange={onChange} feedback="Correo válido requerido (@gmail.com, @duoc.cl, @profesor.duoc.cl)." {...estado('correo')} />
         </div>
-        {!editando && <div className="col-md-6"><Campo id="usrClave" name="password" label="Contraseña inicial" type="password" value={valores.password} onChange={onChange} /></div>}
+        <div className="col-md-6"><Campo id="usrClave" name="password" label={editando ? "Nueva contraseña (opcional)" : "Contraseña inicial"} type="password" maxLength={10} autoComplete="new-password" value={valores.password} onChange={onChange} /></div>
         <div className="col-md-3">
           <Campo id="usrTipo" name="tipo" as="select" label="Tipo de usuario" value={valores.tipo} onChange={onChange}>
             {TIPOS_USUARIO.map((t) => <option key={t}>{t}</option>)}
