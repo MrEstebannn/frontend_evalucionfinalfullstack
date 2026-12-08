@@ -29,7 +29,7 @@ RF01 | Consultar catálogo y detalle | El listado devuelve los productos persist
 RF02 | Gestionar productos y categorías | El administrador crea, consulta, actualiza y elimina. Una categoría con productos asociados conserva su registro.
 RF03 | Registrar e identificar usuarios | El registro público asigna Cliente y exige un RUN único. El ingreso correcto entrega un JWT y una cookie de renovación.
 RF04 | Administrar cuentas | El administrador gestiona perfiles y roles. El sistema conserva el RUN al editar y bloquea la eliminación de la cuenta que administra la sesión.
-RF05 | Preparar la compra | La persona elige artículos o servicios, revisa cantidades, aplica un cupón válido y selecciona retiro o despacho.
+RF05 | Preparar la compra | La persona revisa las cantidades y puede aplicar un cupón válido. En compras de productos físicos selecciona retiro o despacho. La compra directa de una clase se confirma como inscripción digital, con envío $0.
 RF06 | Confirmar compra y emitir boleta | El servidor conserva el precio de venta, reserva todas las unidades y entrega la boleta confirmada. Un reintento con el mismo identificador recupera la operación.
 RF07 | Consultar y gestionar órdenes | El vendedor abre el detalle en modo lectura. El administrador puede cambiar el estado de la orden.
 RF08 | Restaurar y cerrar la sesión | Una recarga recupera la identidad con la cookie vigente. Cerrar sesión revoca la sesión asociada.
@@ -37,7 +37,7 @@ RF09 | Restringir interfaces y acciones | El cliente usa la tienda. El vendedor 
 
 ### Reglas de compra
 
-Los importes se expresan en pesos chilenos. Los cupones HYPE10, DESCUENTO10 y SEPTIEMBRE10 descuentan hasta $5.000, con tope en el subtotal. El retiro cuesta $0, el despacho a domicilio $3.990 y el express $6.990. El total corresponde al subtotal menos el descuento más el envío.
+Los importes se expresan en pesos chilenos. Los cupones HYPE10, DESCUENTO10 y SEPTIEMBRE10, con su configuración inicial, descuentan $5.000 si están activos, vigentes y el subtotal alcanza $5.000. Con un subtotal de $4.999, HYPE10 se rechaza. Con un subtotal de $5.000 y el cupón válido, se aplica el descuento completo. El retiro cuesta $0, el despacho a domicilio $3.990 y el express $6.990. El total corresponde al subtotal menos el descuento más el envío.
 
 Una línea de compra admite de 1 a 1.000 unidades. Para artículos físicos se comprueba el stock disponible. Una talla enviada debe existir en el producto. Para clases y membresías se verifica el nombre y el máximo de unidades por pedido.
 
