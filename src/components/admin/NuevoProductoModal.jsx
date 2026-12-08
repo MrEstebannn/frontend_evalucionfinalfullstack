@@ -32,7 +32,7 @@ function FormularioProducto({ onGuardar }) {
         <option value="">Seleccione una categoría</option>
         {CATEGORIAS_PRODUCTO.map((c) => <option key={c} value={c}>{c}</option>)}
       </Campo>
-      <Campo id="prodPrecio" name="precio" type="number" min="0" step="1" label="Precio ($)" value={valores.precio} onChange={onChange}
+      <Campo id="prodPrecio" name="precio" type="number" min="0" step="0.01" label="Precio ($)" value={valores.precio} onChange={onChange}
         feedback="Precio requerido (mayor o igual a 0)." {...estado('precio')} />
       <div className="row g-2">
         <div className="col-6">

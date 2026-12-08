@@ -52,3 +52,5 @@ Clona ambos repositorios en carpetas hermanas y abre la carpeta superior en VS C
 - [Documentación de APIs](https://github.com/MrEstebannn/backend_evalucionfinalfullstack/blob/main/docs/API.md)
 - [APIs e Integración](https://github.com/MrEstebannn/backend_evalucionfinalfullstack/blob/main/docs/APIs%20e%20integraci%C3%B3n.md)
 El vendedor accede a Productos y Órdenes / Boletas, con sus detalles. Los dominios admitidos son duoc.cl, profesor.duoc.cl y gmail.com. El [ERS imprimible](docs/ERS.pdf) se genera desde el documento vigente.
+
+El acceso usa contraseñas de 4 a 10 caracteres. Para las cuentas de demostración, usa las claves de data/cuentas-locales.json que deja el backend después del arranque. El checkout de una clase muestra inscripción digital sin despacho. Los productos físicos conservan las modalidades de entrega.
