@@ -5,10 +5,12 @@ export function opcionDeEntrega(id) {
   return OPCIONES_ENTREGA.find((opcion) => opcion.id === id) ?? OPCIONES_ENTREGA[0];
 }
 
+export const esCompraDirectaDeClase = items => items.length === 1 && items[0].tipoAcademia === 'clase';
+
 export function resumenDeCompra({ items = [], descuento = 0, opcionEntrega, tarifa } = {}) {
   const subtotal = items.reduce((suma, item) => suma + item.precio * item.cantidad, 0);
   const descuentoAplicado = Math.min(descuento, subtotal);
-  const envio = tarifa ?? opcionDeEntrega(opcionEntrega).precio;
+  const envio = esCompraDirectaDeClase(items) ? 0 : (tarifa ?? opcionDeEntrega(opcionEntrega).precio);
 
   return {
     subtotal,

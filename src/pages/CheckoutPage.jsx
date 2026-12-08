@@ -3,39 +3,40 @@ import { useFormulario } from '../hooks/useFormulario';
 import Campo from '../components/common/Campo';
 import { useTienda } from '../context/TiendaContext';
 import { REGIONES_Y_COMUNAS, OPCIONES_ENTREGA } from '../data/catalogo';
-import { datosIniciales, validarCheckout, resumenDeCompra } from '../utils/checkout';
+import { datosIniciales, validarCheckout, resumenDeCompra, esCompraDirectaDeClase } from '../utils/checkout';
 import { formatoCLP } from '../utils/formato';
 import ResumenCompra from '../components/pago/ResumenCompra';
 
 export default function CheckoutPage({ usuario, onContinuar, onIrTienda }) {
   const { carrito, modalidadesDespacho, validarDespacho } = useTienda();
+  const claseDirecta = esCompraDirectaDeClase(carrito.items);
   const [opciones, setOpciones] = useState(OPCIONES_ENTREGA);
   const [tarifa, setTarifa] = useState(null);
   const [errorDespacho, setErrorDespacho] = useState('');
   const { valores, errores, enviado, onChange, cambiar, enviar } = useFormulario(
     datosIniciales(usuario),
-    validarCheckout
+    datos => validarCheckout(claseDirecta ? { ...datos, opcionEntrega: 'retiro' } : datos)
   );
   const comunas = REGIONES_Y_COMUNAS.find((r) => r.region === valores.region)?.comunas ?? [];
   useEffect(() => {
     let vigente = true;
-    if (modalidadesDespacho) modalidadesDespacho().then(datos => {
+    if (!claseDirecta && modalidadesDespacho) modalidadesDespacho().then(datos => {
       if (vigente && datos?.length) setOpciones(datos.filter(x => x.activa).map(x => ({
         id: x.codigo.toLowerCase(), nombre: ({ retiro: 'Retiro en tienda', domicilio: 'Despacho a domicilio', express: 'Despacho express' })[x.codigo.toLowerCase()] || x.codigo,
         precio: x.tarifa,
       })));
     }).catch(() => {});
     return () => { vigente = false; };
-  }, [modalidadesDespacho]);
+  }, [modalidadesDespacho, claseDirecta]);
   useEffect(() => {
     let vigente = true;
-    if (!validarDespacho) return () => { vigente = false; };
+    if (claseDirecta || !validarDespacho) return () => { vigente = false; };
     const direccion = [valores.calle, valores.comuna, valores.region].filter(Boolean).join(', ');
     validarDespacho(valores.opcionEntrega, direccion).then(r => {
       if (vigente) { setTarifa(r.tarifa); setErrorDespacho(r.valido ? '' : r.motivo); }
     }).catch(e => { if (vigente) { setTarifa(null); setErrorDespacho(e.message); } });
     return () => { vigente = false; };
-  }, [validarDespacho, valores.opcionEntrega, valores.calle, valores.region, valores.comuna]);
+  }, [validarDespacho, valores.opcionEntrega, valores.calle, valores.region, valores.comuna, claseDirecta]);
   const resumen = resumenDeCompra({
     items: carrito.items,
     descuento: carrito.descuento,
@@ -43,6 +44,10 @@ export default function CheckoutPage({ usuario, onContinuar, onIrTienda }) {
     tarifa: tarifa ?? undefined,
   });
   const continuar = async datos => {
+    if (claseDirecta) {
+      onContinuar({ ...datos, opcionEntrega: 'retiro' });
+      return;
+    }
     if (validarDespacho) {
       try {
         const r = await validarDespacho(datos.opcionEntrega, [datos.calle, datos.comuna, datos.region].filter(Boolean).join(', '));
@@ -116,7 +121,8 @@ export default function CheckoutPage({ usuario, onContinuar, onIrTienda }) {
             </div>
 
             <h2 className="h5 fw-bold mt-3">Opciones de entrega</h2>
-            {opciones.map((opcion) => (
+            {claseDirecta && <p>Inscripción digital · Sin costo de envío</p>}
+            {!claseDirecta && opciones.map((opcion) => (
               <div className="form-check mb-2" key={opcion.id}>
                 <input
                   className="form-check-input"
@@ -134,7 +140,7 @@ export default function CheckoutPage({ usuario, onContinuar, onIrTienda }) {
             ))}
             {errorDespacho && <p className="text-danger small" role="alert">{errorDespacho}</p>}
 
-            {valores.opcionEntrega !== 'retiro' && (
+            {!claseDirecta && valores.opcionEntrega !== 'retiro' && (
               <>
                 <h2 className="h5 fw-bold mt-3">Dirección de entrega</h2>
                 <div className="row g-2">

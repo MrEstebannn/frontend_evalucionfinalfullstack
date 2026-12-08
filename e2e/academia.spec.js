@@ -109,7 +109,7 @@ test('el cliente recupera su carrito y confirma un cupo con membresía pagada', 
   await page.getByLabel('Clase para reservar').selectOption(String(clase.id));
   await boton(page, 'Reservar cupo').click();
   await expect(page.getByText('Inscripción confirmada.', { exact: true })).toBeVisible({ timeout: 20000 });
-  await page.getByRole('heading', { name: 'Mis inscripciones' }).scrollIntoViewIfNeeded();
+  await page.getByRole('heading', { name: 'Mis inscripciones', exact: true }).scrollIntoViewIfNeeded();
   await page.screenshot({ path: test.info().outputPath('inscripcion-cliente.png') });
   await boton(page, 'Cancelar inscripción').click();
   await expect(page.getByText('Inscripción cancelada.', { exact: true })).toBeVisible({ timeout: 20000 });
