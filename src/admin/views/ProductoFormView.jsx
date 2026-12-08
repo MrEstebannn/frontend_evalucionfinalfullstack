@@ -38,7 +38,7 @@ function FormularioProducto({ producto }) {
       stock: parseInt(v.stock, 10),
       stockCritico: v.stockCritico !== '' ? parseInt(v.stockCritico, 10) : 0,
       descuento: v.descuento !== '' ? parseInt(v.descuento, 10) : 0,
-      precioOferta: v.descuento && Number(v.descuento) > 0 ? Math.round(Number(v.precio) * (1 - Number(v.descuento) / 100)) : (producto?.descuento ? null : producto?.precioOferta ?? null),
+      precioOferta: v.descuento && Number(v.descuento) > 0 ? Math.round(Number(v.precio) * (100 - Number(v.descuento))) / 100 : (producto?.descuento ? null : producto?.precioOferta ?? null),
       ...(v.imagen.trim() && { imagen: v.imagen.trim() }),
       ...(v.desc.trim() && { desc: v.desc.trim() }),
     };
@@ -68,7 +68,7 @@ function FormularioProducto({ producto }) {
           </Campo>
         </div>
         <div className="col-md-4">
-          <Campo id="prodPrecio" name="precio" type="number" min="0" step="1" label="Precio ($)" value={valores.precio} onChange={onChange} feedback="Precio requerido (mayor o igual a 0)." {...estado('precio')} />
+          <Campo id="prodPrecio" name="precio" type="number" min="0" step="0.01" label="Precio ($)" value={valores.precio} onChange={onChange} feedback="Precio requerido (mayor o igual a 0)." {...estado('precio')} />
         </div>
         <div className="col-md-4">
           <Campo id="prodDescuento" name="descuento" type="number" min="0" max="90" step="1" label="Oferta: descuento (%)" value={valores.descuento} onChange={onChange} feedback="Ingresa un entero entre 0 y 90." {...estado('descuento')} />

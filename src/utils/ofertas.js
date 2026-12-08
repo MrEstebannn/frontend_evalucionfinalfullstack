@@ -11,7 +11,7 @@ export function precioFinal(producto) {
 
 export function porcentajeDescuento(producto) {
   return enOferta(producto)
-    ? Math.round((1 - producto.precioOferta / producto.precio) * 100)
+    ? Math.round(((1 - producto.precioOferta / producto.precio) * 100) * 100) / 100
     : 0;
 }
 
