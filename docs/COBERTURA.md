@@ -26,3 +26,9 @@ Chrome comprobó los cuatro verbos desde React, la recuperación de la cesta, la
 ## Verificación del 7 de diciembre de 2026
 
 Sobre procesos reales con H2 persistente, dos clientes intentaron comprar en paralelo una clase de un cupo a $5.000. Una solicitud recibió 201 con boleta Pagada y una inscripción, la otra recibió 409. Reintentar la compra exitosa conservó la misma boleta y la única plaza. Se borró INACTIVO y se reinició solo Cupones. El código siguió ausente. La API rechazó example.cl con 400. En Chrome, la cuenta vendedora entró con su correo actualizado y su menú solo mostró Productos y Órdenes / Boletas. El recorrido de MySQL descrito anteriormente corresponde a la compra física y devolución verificadas en la etapa anterior.
+## Verificación del 8 de diciembre de 2026
+
+- Chrome comprobó los dos escenarios de academia y el menú del vendedor. La búsqueda del encabezado Mis inscripciones usa coincidencia exacta. En el checkout de clase no aparece el despacho. El importe del botón coincide con la boleta de Ventas y el envío es cero.
+- Con los procesos reales en H2 persistente, el administrador canceló una orden de clase. La inscripción pasó a cancelada y otro cliente adquirió la plaza. Repetir la cancelación conservó el resultado.
+- En la API se creó un producto de $1.500,75. El detalle conservó ese precio, dos unidades sumaron $3.001,50 y una devolución reintegró $1.500,75.
+- Ambas cuentas de demostración ingresaron con claves de 10 caracteres. Una solicitud con 11 caracteres devolvió HTTP 400.
