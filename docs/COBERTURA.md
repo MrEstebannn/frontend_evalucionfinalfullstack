@@ -1,8 +1,8 @@
 # Cobertura y comprobaciones
 
-La versión de cierre del 7 de diciembre se comprobó con el código del backend 7b39cef y del frontend 414e8ea. Los commits posteriores documentan los resultados y adjuntan los contratos y las evidencias.
+La revisión del 8 de diciembre se comprobó con el código del backend ec3fb06 y del frontend 5e9a2d2. Más abajo se conserva el registro de las verificaciones anteriores.
 
-La suite de componentes Jasmine/Karma en Chrome Headless, con API simulada, completó 285 casos. Cobertura de sentencias 79,74 %, ramas 74,28 %, funciones 77,79 % y líneas 84,28 %. Vite compiló la distribución. Repite con `npm.cmd test`, `npm.cmd run test:coverage` y `npm.cmd run build`.
+La suite de componentes Jasmine/Karma en Chrome Headless, con API simulada, completó 285 casos. Cobertura de sentencias 79,93 %, ramas 74,78 %, funciones 78,01 % y líneas 84,35 %. Vite compiló la distribución. Repite con `npm.cmd test`, `npm.cmd run test:coverage` y `npm.cmd run build`.
 
 El backend compila con Maven. La prueba Spring de publicaciones usa H2 y MockMvc. Las pruebas del Gateway comprueban que los alias se traduzcan al contrato correcto. El backend también ofrece recorridos REST sobre los procesos reales y una prueba que consulta el OpenAPI de los quince puertos.
 
